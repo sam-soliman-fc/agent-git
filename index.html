@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Video Chat Assistant</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --success: #22c55e;
+            --accent: #f59e0b;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: var(--bg-card);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .header .badge {
+            background: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+        }
+        
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .video-panel {
+            width: 50%;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-right: 1px solid var(--border);
+        }
+        
+        .video-container {
+            background: #000;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .video-placeholder {
+            text-align: center;
+            color: var(--text-muted);
+        }
+        
+        .video-placeholder svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .upload-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        
+        .upload-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .transcript-panel {
+            background: var(--bg-card);
+            border-radius: 0.5rem;
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .transcript-header {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .transcript-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .transcript-segment {
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .transcript-segment:hover {
+            background: var(--bg-input);
+        }
+        
+        .transcript-segment.active {
+            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+        
+        .transcript-segment.highlighted {
+            background: rgba(245, 158, 11, 0.2);
+            border-left: 3px solid var(--accent);
+        }
+        
+        .segment-time {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-family: monospace;
+        }
+        
+        .segment-speaker {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+        
+        .segment-text {
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-top: 0.25rem;
+        }
+        
+        .chat-panel {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+        }
+        
+        .chat-container {
+            background: var(--bg-card);
+            border-radius: 0.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .message {
+            max-width: 85%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            line-height: 1.5;
+        }
+        
+        .message.user {
+            background: var(--primary);
+            align-self: flex-end;
+            border-bottom-right-radius: 0.25rem;
+        }
+        
+        .message.assistant {
+            background: var(--bg-input);
+            align-self: flex-start;
+            border-bottom-left-radius: 0.25rem;
+        }
+        
+        .message-timestamp {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 0.125rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-family: monospace;
+            cursor: pointer;
+            margin: 0.25rem 0.25rem 0 0;
+        }
+        
+        .message-timestamp:hover {
+            background: #fbbf24;
+        }
+        
+        .chat-input-container {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .chat-input {
+            flex: 1;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            font-size: 0.875rem;
+            outline: none;
+        }
+        
+        .chat-input:focus {
+            border-color: var(--primary);
+        }
+        
+        .send-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .send-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .loading {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        
+        .loading-dots {
+            display: flex;
+            gap: 0.25rem;
+        }
+        
+        .loading-dots span {
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+        
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        .stats-bar {
+            display: flex;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-input);
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        .stats-bar span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .drop-zone {
+            border: 2px dashed var(--border);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        
+        .drop-zone.dragover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        .hidden-input {
+            display: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .video-panel, .chat-panel {
+                width: 100%;
+            }
+            .video-panel {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎬 Training Video Chat Assistant</h1>
+        <span class="badge">AI-Powered</span>
+    </div>
+    
+    <div class="main-container">
+        <div class="video-panel">
+            <div class="video-container" id="videoContainer">
+                <div class="video-placeholder" id="videoPlaceholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <p>Drop your video file here or click to upload</p>
+                    <input type="file" id="videoInput" class="hidden-input" accept="video/*">
+                    <button class="upload-btn" onclick="document.getElementById('videoInput').click()">
+                        Choose Video File
+                    </button>
+                </div>
+                <video id="videoPlayer" controls style="display: none;"></video>
+            </div>
+            
+            <div class="transcript-panel">
+                <div class="transcript-header">
+                    <span>📝 Transcript</span>
+                    <div class="stats-bar" id="statsBar">
+                        <span id="segmentCount">0 segments</span>
+                        <span id="speakerCount">0 speakers</span>
+                        <span id="duration">0:00:00</span>
+                    </div>
+                </div>
+                <div class="transcript-content" id="transcriptContent">
+                    <div class="drop-zone" id="transcriptDropZone">
+                        <p>📄 Drop VTT transcript file here</p>
+                        <input type="file" id="vttInput" class="hidden-input" accept=".vtt">
+                        <button class="upload-btn" onclick="document.getElementById('vttInput').click()">
+                            Load VTT Transcript
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-panel">
+            <div class="chat-container">
+                <div class="chat-header">💬 Chat with the Transcript</div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message assistant">
+                        👋 Hi! I'm your training video assistant. Once you load a transcript, you can ask me questions like:
+                        <br><br>
+                        • "What did they say about GitHub Copilot?"<br>
+                        • "Find the section about agents"<br>
+                        • "What topics were discussed?"<br>
+                        • "Who spoke the most?"<br>
+                        <br>
+                        I'll find relevant segments and you can click the timestamps to jump to that part of the video!
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Ask about the transcript..." disabled>
+                    <button class="send-btn" id="sendBtn" onclick="handleSend()" disabled>Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let transcriptSegments = [];
+        let videoPlayer = null;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            videoPlayer = document.getElementById('videoPlayer');
+            
+            // Video file handling
+            const videoInput = document.getElementById('videoInput');
+            const videoContainer = document.getElementById('videoContainer');
+            
+            videoInput.addEventListener('change', handleVideoUpload);
+            videoContainer.addEventListener('dragover', handleDragOver);
+            videoContainer.addEventListener('dragleave', handleDragLeave);
+            videoContainer.addEventListener('drop', handleVideoDrop);
+            
+            // VTT file handling
+            const vttInput = document.getElementById('vttInput');
+            const transcriptDropZone = document.getElementById('transcriptDropZone');
+            
+            vttInput.addEventListener('change', handleVttUpload);
+            transcriptDropZone.addEventListener('dragover', handleDragOver);
+            transcriptDropZone.addEventListener('dragleave', handleDragLeave);
+            transcriptDropZone.addEventListener('drop', handleVttDrop);
+            
+            // Chat input
+            const chatInput = document.getElementById('chatInput');
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleSend();
+            });
+            
+            // Auto-load embedded VTT if exists
+            loadEmbeddedTranscript();
+        });
+        
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+        
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+        
+        function handleVideoDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('video/')) {
+                loadVideo(file);
+            }
+        }
+        
+        function handleVideoUpload(e) {
+            const file = e.target.files[0];
+            if (file) loadVideo(file);
+        }
+        
+        function loadVideo(file) {
+            const url = URL.createObjectURL(file);
+            videoPlayer.src = url;
+            videoPlayer.style.display = 'block';
+            document.getElementById('videoPlaceholder').style.display = 'none';
+        }
+        
+        function handleVttDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.name.endsWith('.vtt')) {
+                const reader = new FileReader();
+                reader.onload = (event) => parseVTT(event.target.result);
+                reader.readAsText(file);
+            }
+        }
+        
+        function handleVttUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => parseVTT(event.target.result);
+                reader.readAsText(file);
+            }
+        }
+        
+        function parseVTT(content) {
+            const lines = content.split('\n');
+            transcriptSegments = [];
+            
+            let currentSegment = null;
+            
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+                
+                // Check for timestamp line
+                const timestampMatch = line.match(/(\d{2}:\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}\.\d{3})/);
+                if (timestampMatch) {
+                    if (currentSegment && currentSegment.text) {
+                        transcriptSegments.push(currentSegment);
+                    }
+                    currentSegment = {
+                        start: parseTimestamp(timestampMatch[1]),
+                        end: parseTimestamp(timestampMatch[2]),
+                        startFormatted: timestampMatch[1],
+                        endFormatted: timestampMatch[2],
+                        speaker: '',
+                        text: ''
+                    };
+                    continue;
+                }
+                
+                // Check for speaker tag
+                if (currentSegment && line.startsWith('<v ')) {
+                    const speakerMatch = line.match(/<v ([^>]+)>/);
+                    if (speakerMatch) {
+                        currentSegment.speaker = speakerMatch[1].replace(/\s*\([^)]+\)/, '').trim();
+                    }
+                    // Extract text
+                    let text = line.replace(/<v [^>]+>/, '').replace(/<\/v>/, '').trim();
+                    currentSegment.text = (currentSegment.text + ' ' + text).trim();
+                } else if (currentSegment && line && !line.includes('-->') && !line.match(/^[a-f0-9-]+\/\d+/)) {
+                    // Continuation of text
+                    let text = line.replace(/<v [^>]+>/, '').replace(/<\/v>/, '').trim();
+                    if (text) {
+                        currentSegment.text = (currentSegment.text + ' ' + text).trim();
+                    }
+                }
+            }
+            
+            // Add last segment
+            if (currentSegment && currentSegment.text) {
+                transcriptSegments.push(currentSegment);
+            }
+            
+            // Merge consecutive segments from same speaker
+            transcriptSegments = mergeSegments(transcriptSegments);
+            
+            renderTranscript();
+            updateStats();
+            enableChat();
+        }
+        
+        function mergeSegments(segments) {
+            if (segments.length === 0) return segments;
+            
+            const merged = [];
+            let current = { ...segments[0] };
+            
+            for (let i = 1; i < segments.length; i++) {
+                const seg = segments[i];
+                // Merge if same speaker and within 2 seconds
+                if (seg.speaker === current.speaker && (seg.start - current.end) < 2) {
+                    current.end = seg.end;
+                    current.endFormatted = seg.endFormatted;
+                    current.text += ' ' + seg.text;
+                } else {
+                    merged.push(current);
+                    current = { ...seg };
+                }
+            }
+            merged.push(current);
+            
+            return merged;
+        }
+        
+        function parseTimestamp(ts) {
+            const parts = ts.split(':');
+            const hours = parseInt(parts[0]);
+            const minutes = parseInt(parts[1]);
+            const seconds = parseFloat(parts[2]);
+            return hours * 3600 + minutes * 60 + seconds;
+        }
+        
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = Math.floor(seconds % 60);
+            return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+        
+        function renderTranscript() {
+            const container = document.getElementById('transcriptContent');
+            container.innerHTML = '';
+            
+            transcriptSegments.forEach((seg, index) => {
+                const div = document.createElement('div');
+                div.className = 'transcript-segment';
+                div.dataset.index = index;
+                div.innerHTML = `
+                    <span class="segment-time">${formatTime(seg.start)}</span>
+                    <span class="segment-speaker">${seg.speaker}</span>
+                    <div class="segment-text">${seg.text}</div>
+                `;
+                div.onclick = () => seekTo(seg.start, index);
+                container.appendChild(div);
+            });
+        }
+        
+        function updateStats() {
+            const speakers = new Set(transcriptSegments.map(s => s.speaker));
+            const duration = transcriptSegments.length > 0 
+                ? transcriptSegments[transcriptSegments.length - 1].end 
+                : 0;
+            
+            document.getElementById('segmentCount').textContent = `${transcriptSegments.length} segments`;
+            document.getElementById('speakerCount').textContent = `${speakers.size} speakers`;
+            document.getElementById('duration').textContent = formatTime(duration);
+        }
+        
+        function enableChat() {
+            document.getElementById('chatInput').disabled = false;
+            document.getElementById('sendBtn').disabled = false;
+            
+            addMessage('assistant', `✅ Transcript loaded! Found ${transcriptSegments.length} segments. Ask me anything about the content!`);
+        }
+        
+        function seekTo(time, index) {
+            if (videoPlayer && videoPlayer.src) {
+                videoPlayer.currentTime = time;
+                videoPlayer.play();
+            }
+            
+            // Highlight active segment
+            document.querySelectorAll('.transcript-segment').forEach(el => {
+                el.classList.remove('active');
+            });
+            const segments = document.querySelectorAll('.transcript-segment');
+            if (segments[index]) {
+                segments[index].classList.add('active');
+                segments[index].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+        
+        function handleSend() {
+            const input = document.getElementById('chatInput');
+            const query = input.value.trim();
+            if (!query) return;
+            
+            addMessage('user', query);
+            input.value = '';
+            
+            // Show loading
+            const loadingId = showLoading();
+            
+            // Process query
+            setTimeout(() => {
+                hideLoading(loadingId);
+                const response = processQuery(query);
+                addMessage('assistant', response);
+            }, 500);
+        }
+        
+        function processQuery(query) {
+            const queryLower = query.toLowerCase();
+            
+            // Check for summary/topics question
+            if (queryLower.includes('topic') || queryLower.includes('about') || queryLower.includes('summary') || queryLower.includes('overview')) {
+                return generateTopicSummary();
+            }
+            
+            // Check for speaker stats
+            if (queryLower.includes('who spoke') || queryLower.includes('speaker') || queryLower.includes('talking')) {
+                return generateSpeakerStats();
+            }
+            
+            // Search for relevant segments
+            const results = searchTranscript(query);
+            
+            if (results.length === 0) {
+                return `I couldn't find any segments matching "${query}". Try different keywords or ask about topics, speakers, or specific content.`;
+            }
+            
+            // Highlight matching segments
+            highlightSegments(results.map(r => r.index));
+            
+            // Build response
+            let response = `Found ${results.length} relevant segment${results.length > 1 ? 's' : ''}:\n\n`;
+            
+            results.slice(0, 5).forEach((result, i) => {
+                const seg = result.segment;
+                const timestamp = formatTime(seg.start);
+                response += `<span class="message-timestamp" onclick="seekTo(${seg.start}, ${result.index})">${timestamp}</span>`;
+                response += `**${seg.speaker}**: "${truncate(seg.text, 150)}"\n\n`;
+            });
+            
+            if (results.length > 5) {
+                response += `...and ${results.length - 5} more matches. Click a timestamp to jump to that section!`;
+            }
+            
+            return response;
+        }
+        
+        function searchTranscript(query) {
+            const queryWords = query.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+            const results = [];
+            
+            transcriptSegments.forEach((seg, index) => {
+                const text = seg.text.toLowerCase();
+                const speaker = seg.speaker.toLowerCase();
+                
+                let score = 0;
+                queryWords.forEach(word => {
+                    if (text.includes(word)) score += 2;
+                    if (speaker.includes(word)) score += 1;
+                });
+                
+                // Exact phrase match gets bonus
+                if (text.includes(query.toLowerCase())) score += 5;
+                
+                if (score > 0) {
+                    results.push({ segment: seg, index, score });
+                }
+            });
+            
+            return results.sort((a, b) => b.score - a.score);
+        }
+        
+        function highlightSegments(indices) {
+            document.querySelectorAll('.transcript-segment').forEach(el => {
+                el.classList.remove('highlighted');
+            });
+            
+            const segments = document.querySelectorAll('.transcript-segment');
+            indices.forEach(i => {
+                if (segments[i]) {
+                    segments[i].classList.add('highlighted');
+                }
+            });
+            
+            // Scroll to first match
+            if (indices.length > 0 && segments[indices[0]]) {
+                segments[indices[0]].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+        
+        function generateTopicSummary() {
+            // Simple keyword extraction
+            const allText = transcriptSegments.map(s => s.text).join(' ').toLowerCase();
+            const words = allText.split(/\s+/);
+            const wordFreq = {};
+            
+            const stopWords = new Set(['the', 'and', 'for', 'that', 'with', 'you', 'have', 'this', 'are', 'was', 'but', 'not', 'what', 'from', 'they', 'will', 'would', 'could', 'about', 'just', 'like', 'know', 'going', 'gonna', 'okay', 'yeah', 'think', 'really', 'well', 'also', 'into', 'some', 'there', 'been', 'were', 'being', 'their', 'which', 'when', 'your', 'more', 'them', 'then', 'than', 'these', 'those', 'other', 'very', 'here', 'where', 'want', 'said']);
+            
+            words.forEach(word => {
+                if (word.length > 4 && !stopWords.has(word)) {
+                    wordFreq[word] = (wordFreq[word] || 0) + 1;
+                }
+            });
+            
+            const topWords = Object.entries(wordFreq)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 15)
+                .map(([word, count]) => word);
+            
+            const speakers = [...new Set(transcriptSegments.map(s => s.speaker))];
+            const duration = transcriptSegments.length > 0 
+                ? transcriptSegments[transcriptSegments.length - 1].end 
+                : 0;
+            
+            return `📊 **Transcript Overview**\n\n` +
+                `**Duration:** ${formatTime(duration)}\n` +
+                `**Segments:** ${transcriptSegments.length}\n` +
+                `**Speakers:** ${speakers.join(', ')}\n\n` +
+                `**Key Topics:** ${topWords.slice(0, 10).join(', ')}\n\n` +
+                `Ask me to find specific sections or topics!`;
+        }
+        
+        function generateSpeakerStats() {
+            const speakerStats = {};
+            
+            transcriptSegments.forEach(seg => {
+                if (!speakerStats[seg.speaker]) {
+                    speakerStats[seg.speaker] = { words: 0, segments: 0, time: 0 };
+                }
+                speakerStats[seg.speaker].words += seg.text.split(/\s+/).length;
+                speakerStats[seg.speaker].segments += 1;
+                speakerStats[seg.speaker].time += (seg.end - seg.start);
+            });
+            
+            const sorted = Object.entries(speakerStats)
+                .sort((a, b) => b[1].time - a[1].time);
+            
+            let response = `👥 **Speaker Statistics**\n\n`;
+            
+            sorted.forEach(([speaker, stats]) => {
+                response += `**${speaker}**\n`;
+                response += `• Speaking time: ${formatTime(stats.time)}\n`;
+                response += `• Words: ~${stats.words}\n`;
+                response += `• Segments: ${stats.segments}\n\n`;
+            });
+            
+            return response;
+        }
+        
+        function truncate(text, maxLength) {
+            if (text.length <= maxLength) return text;
+            return text.substr(0, maxLength) + '...';
+        }
+        
+        function addMessage(type, content) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `message ${type}`;
+            
+            // Parse markdown-like formatting
+            content = content
+                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+            
+            div.innerHTML = content;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function showLoading() {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = 'loading';
+            div.id = 'loading-' + Date.now();
+            div.innerHTML = `
+                <div class="loading-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                Searching transcript...
+            `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return div.id;
+        }
+        
+        function hideLoading(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+        
+        // Try to load embedded transcript (for GitHub Pages deployment)
+        async function loadEmbeddedTranscript() {
+            try {
+                const response = await fetch('GitHub Copilot Excitement Day Kickoff.vtt');
+                if (response.ok) {
+                    const content = await response.text();
+                    parseVTT(content);
+                }
+            } catch (e) {
+                // No embedded transcript, user will upload
+            }
+        }
+    </script>
+</body>
+</html>
