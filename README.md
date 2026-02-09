@@ -1,23 +1,23 @@
 # Training Video Chat Assistant 🎬
 
-An AI-powered interactive application that lets users chat with training video transcripts using GPT-4, with clickable timestamps that jump to the relevant video sections.
+An AI-powered interactive application that lets users chat with training video transcripts using Azure OpenAI GPT-4, with clickable timestamps that jump to the relevant video sections.
 
 ## Features
 
 - 🤖 **GPT-4 Powered Chat** - Ask natural language questions about the video content
-- 📹 **Chunked Video Playback** - 835MB video split into small chunks for GitHub hosting
+- 📹 **Chunked Video Playback** - 835MB video split into small chunks for hosting
 - ⏱️ **Clickable Timestamps** - AI responses include timestamps you can click to jump to that section
 - 📝 **Full Transcript** - Searchable transcript synced with video playback
 - 👥 **Speaker Identification** - See who said what and when
 - 🔍 **Smart Search** - Relevant segments highlighted as you chat
+- 🔒 **Secure API** - API keys stored securely on backend, never exposed to users
 
 ## Quick Start
 
-### For Users (Viewing the Training)
+### For Users
 
-1. Open the GitHub Pages URL shared with you
-2. Enter the OpenAI API key provided by your admin
-3. Start asking questions about the training!
+1. Open the Azure Static Web App URL shared with you
+2. Start asking questions about the training!
 
 **Example questions:**
 - "What did they discuss about GitHub Copilot?"
@@ -25,47 +25,75 @@ An AI-powered interactive application that lets users chat with training video t
 - "What were the key takeaways?"
 - "Who spoke about automation?"
 
-### For Admins (Setting Up)
+### For Admins (Deployment)
 
-#### 1. Clone and Deploy
+#### 1. Prerequisites
+- Azure subscription
+- Azure OpenAI resource with a GPT-4 deployment
+- Azure CLI installed
+
+#### 2. Deploy to Azure Static Web App
 
 ```bash
-# The video has already been chunked into 161 small files (~367MB total)
-cd "agent git"
-git add .
-git commit -m "Training video chat assistant"
-git push origin main
+# Install Azure Static Web Apps CLI
+npm install -g @azure/static-web-apps-cli
+
+# Login to Azure
+az login
+
+# Create a Static Web App (from the 'agent git' folder)
+swa init
+swa deploy --env production
 ```
 
-#### 2. Enable GitHub Pages
-- Go to your repository Settings → Pages
-- Select "main" branch → Save
-- Your site will be at: `https://YOUR_USERNAME.github.io/REPO_NAME/`
+#### 3. Configure Environment Variables
 
-#### 3. Share with Users
-- Share the GitHub Pages URL
-- Provide the OpenAI API key (or let users use their own)
+In the Azure Portal:
+1. Go to your Static Web App resource
+2. Navigate to **Settings → Environment variables**
+3. Add these Application settings:
 
-## LLM Configuration
+| Name | Value |
+|------|-------|
+| `AZURE_OPENAI_ENDPOINT` | `https://YOUR-RESOURCE.openai.azure.com` |
+| `AZURE_OPENAI_KEY` | Your Azure OpenAI API key |
+| `AZURE_OPENAI_DEPLOYMENT` | Your GPT-4 deployment name (e.g., `gpt-4`) |
 
-The app supports two LLM providers:
+4. Save and restart the app
 
-### OpenAI (Default)
-- Enter your API key starting with `sk-...`
-- Uses `gpt-4-turbo-preview` model
+#### 4. Share with Users
+- Share the Static Web App URL (e.g., `https://your-app.azurestaticapps.net`)
+- No API key needed - it's handled securely by the backend!
 
-### Azure OpenAI
-- Select "Azure OpenAI" from dropdown
-- Enter your Azure API key
-- Enter your Azure endpoint URL
+## Architecture
 
-**Note:** API keys are stored in browser localStorage for convenience. Clear browser data to remove.
+```
+┌─────────────────┐     ┌─────────────────────────────────────┐
+│                 │     │      Azure Static Web App           │
+│   User Browser  │────▶│  ┌─────────────┐  ┌─────────────┐  │
+│                 │     │  │  index.html │  │ /api/chat   │  │
+└─────────────────┘     │  │  (frontend) │  │ (function)  │  │
+                        │  └─────────────┘  └──────┬──────┘  │
+                        └──────────────────────────│─────────┘
+                                                   │
+                                                   ▼
+                                    ┌─────────────────────────┐
+                                    │    Azure OpenAI API     │
+                                    │   (credentials secure)  │
+                                    └─────────────────────────┘
+```
 
 ## File Structure
 
 ```
 agent git/
-├── index.html                              # Main application
+├── index.html                              # Main frontend application
+├── api/                                    # Azure Functions backend
+│   ├── src/functions/chat.js               # Secure API proxy to Azure OpenAI
+│   ├── host.json                           # Function host configuration
+│   ├── local.settings.json                 # Local development settings (not deployed)
+│   └── package.json                        # Function dependencies
+├── staticwebapp.config.json                # Azure Static Web App routing
 ├── video_chunks/                           # Chunked video files
 │   ├── manifest.json                       # Video/transcript mapping
 │   ├── chunk_000.mp4                       # 60-second video chunks
@@ -78,11 +106,28 @@ agent git/
 
 ## How It Works
 
-1. **Video Chunking**: The 835MB video was split into 161 chunks (~60 seconds each) to fit GitHub's 100MB limit
+1. **Video Chunking**: The 835MB video was split into 161 chunks (~60 seconds each) to stay under file size limits
 2. **Manifest**: `manifest.json` maps transcript segments to video chunks with precise timestamps
 3. **Seamless Playback**: Chunks auto-load as you watch or seek
-4. **AI Chat**: Your questions + relevant transcript context are sent to GPT-4
+4. **Secure AI Chat**: Your questions + relevant transcript context are sent to the Azure Function, which forwards to Azure OpenAI
 5. **Timestamp Links**: GPT-4 includes timestamps in responses, which become clickable links
+
+## Local Development
+
+```bash
+# Install Azure Static Web Apps CLI
+npm install -g @azure/static-web-apps-cli
+
+# Install function dependencies
+cd api && npm install && cd ..
+
+# Edit api/local.settings.json with your Azure OpenAI credentials
+
+# Start local development server
+swa start --api-location api
+```
+
+The app will be available at `http://localhost:4280`
 
 ## Reprocessing the Video
 
@@ -100,16 +145,16 @@ python process_video.py
 
 ## Cost Considerations
 
-- **GPT-4 API costs**: ~$0.01-0.03 per question depending on transcript context
-- **GitHub Pages**: Free for public repos
-- **Storage**: 367MB of video chunks within GitHub's limits
+- **Azure OpenAI costs**: ~$0.01-0.03 per question depending on transcript context
+- **Azure Static Web Apps**: Free tier available (1GB bandwidth/month)
+- **Storage**: 367MB of video chunks
 
 ## Privacy & Security
 
-- Video and transcript hosted on GitHub (your control)
-- API calls go directly from browser to OpenAI/Azure
-- No intermediate server - fully client-side
-- API keys stored in browser localStorage only
+- ✅ API keys stored securely in Azure environment variables
+- ✅ Keys never exposed to client-side JavaScript
+- ✅ Azure Function acts as secure proxy
+- ✅ Video and transcript hosted on Azure (your control)
 
 ## Browser Support
 
@@ -121,17 +166,21 @@ python process_video.py
 ## Troubleshooting
 
 **Video not loading?**
-- Check that `video_chunks/` folder was pushed to GitHub
+- Check that `video_chunks/` folder was deployed
 - Verify `manifest.json` exists
 
 **Chat not working?**
-- Verify API key is correct
+- Check Azure Portal for function logs
+- Verify environment variables are set correctly
 - Check browser console for errors
-- For Azure, ensure endpoint URL is correct
 
 **Timestamps not clickable?**
 - GPT-4 should format timestamps as `[0:05:30]`
 - If not, try rephrasing your question
+
+**Local development issues?**
+- Make sure `api/local.settings.json` has your Azure OpenAI credentials
+- Run `npm install` in the `api/` folder
 
 ## License
 

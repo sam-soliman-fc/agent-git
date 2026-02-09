@@ -1,0 +1,20 @@
+{
+    "navigationFallback": {
+        "rewrite": "/index.html",
+        "exclude": ["/video_chunks/*", "/api/*", "*.mp4", "*.json", "*.vtt"]
+    },
+    "routes": [
+        {
+            "route": "/api/*",
+            "allowedRoles": ["anonymous"]
+        }
+    ],
+    "globalHeaders": {
+        "Cache-Control": "public, max-age=3600"
+    },
+    "mimeTypes": {
+        ".mp4": "video/mp4",
+        ".vtt": "text/vtt",
+        ".json": "application/json"
+    }
+}

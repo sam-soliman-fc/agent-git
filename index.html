@@ -63,44 +63,23 @@
             font-size: 0.75rem;
         }
         
-        .api-config {
+        .api-status {
             display: flex;
             align-items: center;
             gap: 0.5rem;
-        }
-        
-        .api-config input {
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            border-radius: 0.375rem;
-            padding: 0.5rem 0.75rem;
-            color: var(--text);
-            font-size: 0.75rem;
-            width: 280px;
-        }
-        
-        .api-config input::placeholder {
+            font-size: 0.8rem;
             color: var(--text-muted);
         }
         
-        .api-config select {
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            border-radius: 0.375rem;
-            padding: 0.5rem;
-            color: var(--text);
-            font-size: 0.75rem;
-        }
-        
-        .api-status {
+        .api-status .dot {
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: var(--error);
+            background: var(--success);
         }
         
-        .api-status.connected {
-            background: var(--success);
+        .api-status.error .dot {
+            background: var(--error);
         }
         
         .main-container {
@@ -439,14 +418,9 @@
             <h1>🎬 Training Video Chat Assistant</h1>
             <span class="badge">AI-Powered</span>
         </div>
-        <div class="api-config">
-            <div class="api-status" id="apiStatus"></div>
-            <select id="apiProvider">
-                <option value="openai">OpenAI</option>
-                <option value="azure">Azure OpenAI</option>
-            </select>
-            <input type="password" id="apiKey" placeholder="Enter API Key (sk-... or Azure key)">
-            <input type="text" id="apiEndpoint" placeholder="Azure endpoint (optional)" style="display: none;">
+        <div class="api-status" id="apiStatus">
+            <span class="dot"></span>
+            <span>Powered by GPT-4.1</span>
         </div>
     </div>
     
@@ -486,16 +460,16 @@
                 </div>
                 <div class="chat-messages" id="chatMessages">
                     <div class="message assistant">
-                        👋 <strong>Welcome!</strong> I'm your AI training assistant powered by GPT-4.
+                        👋 <strong>Welcome!</strong> I'm your AI training assistant powered by GPT-4.1.
                         <br><br>
-                        Once you enter your API key above, you can ask me questions like:
+                        Ask me anything about this training session:
                         <br><br>
                         • "What did they discuss about GitHub Copilot?"<br>
                         • "Summarize the section about agents"<br>
                         • "What were the key takeaways?"<br>
                         • "Who spoke about automation?"<br>
                         <br>
-                        I'll answer based on the transcript and provide clickable timestamps to jump to the relevant video sections! ⏱️
+                        I'll answer based on the transcript and provide <strong>clickable timestamps</strong> to jump to the relevant video sections! ⏱️
                     </div>
                 </div>
                 <div class="chat-input-container">
@@ -511,8 +485,7 @@
         const CONFIG = {
             manifestUrl: 'video_chunks/manifest.json',
             chunksBaseUrl: 'video_chunks/',
-            defaultModel: 'gpt-4-turbo-preview',
-            azureApiVersion: '2024-02-15-preview',
+            apiUrl: '/api/chat',  // Secure Azure Function proxy
         };
         
         // === STATE ===
@@ -522,9 +495,6 @@
         let currentChunkIndex = -1;
         let videoPlayer = null;
         let totalDuration = 0;
-        let apiKey = '';
-        let apiProvider = 'openai';
-        let apiEndpoint = '';
         let conversationHistory = [];
         
         // === INITIALIZATION ===
@@ -537,44 +507,10 @@
             // Setup event listeners
             setupEventListeners();
             
-            // Check for stored API key
-            const storedKey = localStorage.getItem('apiKey');
-            const storedProvider = localStorage.getItem('apiProvider');
-            if (storedKey) {
-                document.getElementById('apiKey').value = storedKey;
-                apiKey = storedKey;
-            }
-            if (storedProvider) {
-                document.getElementById('apiProvider').value = storedProvider;
-                apiProvider = storedProvider;
-                toggleEndpointField();
-            }
-            
             updateApiStatus();
         });
         
         function setupEventListeners() {
-            // API key input
-            document.getElementById('apiKey').addEventListener('input', (e) => {
-                apiKey = e.target.value.trim();
-                localStorage.setItem('apiKey', apiKey);
-                updateApiStatus();
-            });
-            
-            // API provider
-            document.getElementById('apiProvider').addEventListener('change', (e) => {
-                apiProvider = e.target.value;
-                localStorage.setItem('apiProvider', apiProvider);
-                toggleEndpointField();
-                updateApiStatus();
-            });
-            
-            // Azure endpoint
-            document.getElementById('apiEndpoint').addEventListener('input', (e) => {
-                apiEndpoint = e.target.value.trim();
-                localStorage.setItem('apiEndpoint', apiEndpoint);
-            });
-            
             // Chat input
             const chatInput = document.getElementById('chatInput');
             chatInput.addEventListener('keypress', (e) => {
@@ -594,33 +530,22 @@
             document.getElementById('timeline').addEventListener('click', handleTimelineClick);
         }
         
-        function toggleEndpointField() {
-            const endpointField = document.getElementById('apiEndpoint');
-            endpointField.style.display = apiProvider === 'azure' ? 'block' : 'none';
-            
-            const storedEndpoint = localStorage.getItem('apiEndpoint');
-            if (storedEndpoint) {
-                endpointField.value = storedEndpoint;
-                apiEndpoint = storedEndpoint;
-            }
-        }
-        
         function updateApiStatus() {
             const status = document.getElementById('apiStatus');
             const chatInput = document.getElementById('chatInput');
             const sendBtn = document.getElementById('sendBtn');
             
-            const isValid = apiKey.length > 10 && 
-                (apiProvider === 'openai' || (apiProvider === 'azure' && apiEndpoint));
+            // API is always available via backend proxy
+            const isReady = segments.length > 0;
             
-            status.classList.toggle('connected', isValid);
-            chatInput.disabled = !isValid || segments.length === 0;
-            sendBtn.disabled = !isValid || segments.length === 0;
+            status.classList.toggle('connected', isReady);
+            chatInput.disabled = !isReady;
+            sendBtn.disabled = !isReady;
             
-            if (isValid && segments.length > 0) {
+            if (isReady) {
                 chatInput.placeholder = "Ask about the training video...";
-            } else if (!isValid) {
-                chatInput.placeholder = "Enter API key to start chatting...";
+            } else {
+                chatInput.placeholder = "Loading transcript...";
             }
         }
         
@@ -815,7 +740,7 @@
                 
             } catch (error) {
                 hideLoading(loadingEl);
-                addMessage('error', `Error: ${error.message}. Please check your API key and try again.`);
+                addMessage('error', `Error: ${error.message}. Please try again.`);
             }
             
             input.disabled = false;
@@ -848,12 +773,8 @@ IMPORTANT: When you reference specific parts of the video, always include the ti
             // Add conversation history for context
             conversationHistory.push({ role: 'user', content: userQuery });
             
-            let response;
-            if (apiProvider === 'openai') {
-                response = await callOpenAI(messages);
-            } else {
-                response = await callAzureOpenAI(messages);
-            }
+            // Call the secure API proxy
+            const response = await callChatAPI(messages);
             
             conversationHistory.push({ role: 'assistant', content: response });
             
@@ -923,53 +844,22 @@ IMPORTANT: When you reference specific parts of the video, always include the ti
                 .map(s => s.index);
         }
         
-        async function callOpenAI(messages) {
-            const response = await fetch('https://api.openai.com/v1/chat/completions', {
+        async function callChatAPI(messages) {
+            const response = await fetch(CONFIG.apiUrl, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${apiKey}`
+                    'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({
-                    model: CONFIG.defaultModel,
-                    messages,
-                    temperature: 0.7,
-                    max_tokens: 1000
-                })
+                body: JSON.stringify({ messages })
             });
             
             if (!response.ok) {
-                const error = await response.json();
-                throw new Error(error.error?.message || 'API request failed');
+                const error = await response.json().catch(() => ({}));
+                throw new Error(error.error || 'API request failed');
             }
             
             const data = await response.json();
-            return data.choices[0].message.content;
-        }
-        
-        async function callAzureOpenAI(messages) {
-            const url = `${apiEndpoint}/openai/deployments/gpt-4/chat/completions?api-version=${CONFIG.azureApiVersion}`;
-            
-            const response = await fetch(url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'api-key': apiKey
-                },
-                body: JSON.stringify({
-                    messages,
-                    temperature: 0.7,
-                    max_tokens: 1000
-                })
-            });
-            
-            if (!response.ok) {
-                const error = await response.json();
-                throw new Error(error.error?.message || 'API request failed');
-            }
-            
-            const data = await response.json();
-            return data.choices[0].message.content;
+            return data.content;
         }
         
         // === UI HELPERS ===
