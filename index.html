@@ -16,6 +16,7 @@
             --border: #475569;
             --success: #22c55e;
             --accent: #f59e0b;
+            --error: #ef4444;
         }
         
         * {
@@ -39,6 +40,14 @@
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
             gap: 1rem;
         }
         
@@ -52,6 +61,46 @@
             padding: 0.25rem 0.75rem;
             border-radius: 1rem;
             font-size: 0.75rem;
+        }
+        
+        .api-config {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .api-config input {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            color: var(--text);
+            font-size: 0.75rem;
+            width: 280px;
+        }
+        
+        .api-config input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .api-config select {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            padding: 0.5rem;
+            color: var(--text);
+            font-size: 0.75rem;
+        }
+        
+        .api-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--error);
+        }
+        
+        .api-status.connected {
+            background: var(--success);
         }
         
         .main-container {
@@ -74,9 +123,7 @@
             border-radius: 0.5rem;
             overflow: hidden;
             aspect-ratio: 16/9;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            position: relative;
         }
         
         .video-container video {
@@ -85,31 +132,24 @@
             object-fit: contain;
         }
         
-        .video-placeholder {
-            text-align: center;
+        .video-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
             color: var(--text-muted);
+            text-align: center;
         }
         
-        .video-placeholder svg {
-            width: 64px;
-            height: 64px;
-            margin-bottom: 1rem;
-            opacity: 0.5;
-        }
-        
-        .upload-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 0.5rem;
-            cursor: pointer;
-            font-size: 0.875rem;
-            margin-top: 0.5rem;
-        }
-        
-        .upload-btn:hover {
-            background: var(--primary-dark);
+        .chunk-indicator {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: rgba(0,0,0,0.7);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.7rem;
+            color: var(--accent);
         }
         
         .transcript-panel {
@@ -130,6 +170,13 @@
             align-items: center;
         }
         
+        .stats-bar {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
         .transcript-content {
             flex: 1;
             overflow-y: auto;
@@ -142,6 +189,7 @@
             margin-bottom: 0.5rem;
             cursor: pointer;
             transition: background 0.2s;
+            border-left: 3px solid transparent;
         }
         
         .transcript-segment:hover {
@@ -149,13 +197,13 @@
         }
         
         .transcript-segment.active {
-            background: var(--primary);
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            background: rgba(99, 102, 241, 0.3);
+            border-left-color: var(--primary);
         }
         
         .transcript-segment.highlighted {
             background: rgba(245, 158, 11, 0.2);
-            border-left: 3px solid var(--accent);
+            border-left-color: var(--accent);
         }
         
         .segment-time {
@@ -168,6 +216,7 @@
             font-weight: 600;
             color: var(--primary);
             font-size: 0.8rem;
+            margin-left: 0.5rem;
         }
         
         .segment-text {
@@ -196,6 +245,17 @@
             padding: 0.75rem 1rem;
             border-bottom: 1px solid var(--border);
             font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .model-badge {
+            font-size: 0.7rem;
+            background: var(--bg-input);
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            color: var(--text-muted);
         }
         
         .chat-messages {
@@ -211,7 +271,8 @@
             max-width: 85%;
             padding: 0.75rem 1rem;
             border-radius: 1rem;
-            line-height: 1.5;
+            line-height: 1.6;
+            font-size: 0.9rem;
         }
         
         .message.user {
@@ -226,7 +287,12 @@
             border-bottom-left-radius: 0.25rem;
         }
         
-        .message-timestamp {
+        .message.error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--error);
+        }
+        
+        .timestamp-link {
             display: inline-block;
             background: var(--accent);
             color: var(--bg-dark);
@@ -235,10 +301,12 @@
             font-size: 0.75rem;
             font-family: monospace;
             cursor: pointer;
-            margin: 0.25rem 0.25rem 0 0;
+            margin: 0.25rem 0.25rem 0.25rem 0;
+            text-decoration: none;
+            font-weight: 600;
         }
         
-        .message-timestamp:hover {
+        .timestamp-link:hover {
             background: #fbbf24;
         }
         
@@ -264,6 +332,10 @@
             border-color: var(--primary);
         }
         
+        .chat-input:disabled {
+            opacity: 0.5;
+        }
+        
         .send-btn {
             background: var(--primary);
             color: white;
@@ -274,16 +346,23 @@
             font-weight: 600;
         }
         
-        .send-btn:hover {
+        .send-btn:hover:not(:disabled) {
             background: var(--primary-dark);
+        }
+        
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
         
         .loading {
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            color: var(--text-muted);
-            font-size: 0.875rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-input);
+            border-radius: 1rem;
+            align-self: flex-start;
         }
         
         .loading-dots {
@@ -307,40 +386,32 @@
             40% { transform: scale(1); }
         }
         
-        .stats-bar {
-            display: flex;
-            gap: 1rem;
-            padding: 0.5rem 1rem;
+        .timeline {
+            height: 4px;
             background: var(--bg-input);
-            border-radius: 0.25rem;
-            font-size: 0.75rem;
-            color: var(--text-muted);
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            position: relative;
+            cursor: pointer;
         }
         
-        .stats-bar span {
-            display: flex;
-            align-items: center;
-            gap: 0.25rem;
+        .timeline-progress {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 2px;
+            width: 0%;
         }
         
-        .drop-zone {
-            border: 2px dashed var(--border);
-            border-radius: 0.5rem;
-            padding: 2rem;
-            text-align: center;
-            transition: all 0.2s;
+        .timeline-marker {
+            position: absolute;
+            top: -3px;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            transform: translateX(-50%);
         }
         
-        .drop-zone.dragover {
-            border-color: var(--primary);
-            background: rgba(99, 102, 241, 0.1);
-        }
-        
-        .hidden-input {
-            display: none;
-        }
-        
-        /* Responsive */
         @media (max-width: 1024px) {
             .main-container {
                 flex-direction: column;
@@ -352,374 +423,484 @@
                 border-right: none;
                 border-bottom: 1px solid var(--border);
             }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .api-config input {
+                width: 200px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>🎬 Training Video Chat Assistant</h1>
-        <span class="badge">AI-Powered</span>
+        <div class="header-left">
+            <h1>🎬 Training Video Chat Assistant</h1>
+            <span class="badge">AI-Powered</span>
+        </div>
+        <div class="api-config">
+            <div class="api-status" id="apiStatus"></div>
+            <select id="apiProvider">
+                <option value="openai">OpenAI</option>
+                <option value="azure">Azure OpenAI</option>
+            </select>
+            <input type="password" id="apiKey" placeholder="Enter API Key (sk-... or Azure key)">
+            <input type="text" id="apiEndpoint" placeholder="Azure endpoint (optional)" style="display: none;">
+        </div>
     </div>
     
     <div class="main-container">
         <div class="video-panel">
             <div class="video-container" id="videoContainer">
-                <div class="video-placeholder" id="videoPlaceholder">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    <p>Drop your video file here or click to upload</p>
-                    <input type="file" id="videoInput" class="hidden-input" accept="video/*">
-                    <button class="upload-btn" onclick="document.getElementById('videoInput').click()">
-                        Choose Video File
-                    </button>
+                <video id="videoPlayer" controls></video>
+                <div class="chunk-indicator" id="chunkIndicator">Loading...</div>
+                <div class="video-loading" id="videoLoading">
+                    <p>📹 Loading video chunks...</p>
                 </div>
-                <video id="videoPlayer" controls style="display: none;"></video>
+            </div>
+            <div class="timeline" id="timeline">
+                <div class="timeline-progress" id="timelineProgress"></div>
             </div>
             
             <div class="transcript-panel">
                 <div class="transcript-header">
                     <span>📝 Transcript</span>
-                    <div class="stats-bar" id="statsBar">
+                    <div class="stats-bar">
                         <span id="segmentCount">0 segments</span>
                         <span id="speakerCount">0 speakers</span>
                         <span id="duration">0:00:00</span>
                     </div>
                 </div>
                 <div class="transcript-content" id="transcriptContent">
-                    <div class="drop-zone" id="transcriptDropZone">
-                        <p>📄 Drop VTT transcript file here</p>
-                        <input type="file" id="vttInput" class="hidden-input" accept=".vtt">
-                        <button class="upload-btn" onclick="document.getElementById('vttInput').click()">
-                            Load VTT Transcript
-                        </button>
-                    </div>
+                    <p style="color: var(--text-muted)">Loading transcript...</p>
                 </div>
             </div>
         </div>
         
         <div class="chat-panel">
             <div class="chat-container">
-                <div class="chat-header">💬 Chat with the Transcript</div>
+                <div class="chat-header">
+                    <span>💬 Chat with the Training Video</span>
+                    <span class="model-badge" id="modelBadge">GPT-4</span>
+                </div>
                 <div class="chat-messages" id="chatMessages">
                     <div class="message assistant">
-                        👋 Hi! I'm your training video assistant. Once you load a transcript, you can ask me questions like:
+                        👋 <strong>Welcome!</strong> I'm your AI training assistant powered by GPT-4.
                         <br><br>
-                        • "What did they say about GitHub Copilot?"<br>
-                        • "Find the section about agents"<br>
-                        • "What topics were discussed?"<br>
-                        • "Who spoke the most?"<br>
+                        Once you enter your API key above, you can ask me questions like:
+                        <br><br>
+                        • "What did they discuss about GitHub Copilot?"<br>
+                        • "Summarize the section about agents"<br>
+                        • "What were the key takeaways?"<br>
+                        • "Who spoke about automation?"<br>
                         <br>
-                        I'll find relevant segments and you can click the timestamps to jump to that part of the video!
+                        I'll answer based on the transcript and provide clickable timestamps to jump to the relevant video sections! ⏱️
                     </div>
                 </div>
                 <div class="chat-input-container">
-                    <input type="text" class="chat-input" id="chatInput" placeholder="Ask about the transcript..." disabled>
-                    <button class="send-btn" id="sendBtn" onclick="handleSend()" disabled>Send</button>
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Ask about the training video..." disabled>
+                    <button class="send-btn" id="sendBtn" disabled>Send</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        // Global state
-        let transcriptSegments = [];
-        let videoPlayer = null;
+        // === CONFIGURATION ===
+        const CONFIG = {
+            manifestUrl: 'video_chunks/manifest.json',
+            chunksBaseUrl: 'video_chunks/',
+            defaultModel: 'gpt-4-turbo-preview',
+            azureApiVersion: '2024-02-15-preview',
+        };
         
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
+        // === STATE ===
+        let manifest = null;
+        let segments = [];
+        let chunks = [];
+        let currentChunkIndex = -1;
+        let videoPlayer = null;
+        let totalDuration = 0;
+        let apiKey = '';
+        let apiProvider = 'openai';
+        let apiEndpoint = '';
+        let conversationHistory = [];
+        
+        // === INITIALIZATION ===
+        document.addEventListener('DOMContentLoaded', async () => {
             videoPlayer = document.getElementById('videoPlayer');
             
-            // Video file handling
-            const videoInput = document.getElementById('videoInput');
-            const videoContainer = document.getElementById('videoContainer');
+            // Load manifest and transcript
+            await loadManifest();
             
-            videoInput.addEventListener('change', handleVideoUpload);
-            videoContainer.addEventListener('dragover', handleDragOver);
-            videoContainer.addEventListener('dragleave', handleDragLeave);
-            videoContainer.addEventListener('drop', handleVideoDrop);
+            // Setup event listeners
+            setupEventListeners();
             
-            // VTT file handling
-            const vttInput = document.getElementById('vttInput');
-            const transcriptDropZone = document.getElementById('transcriptDropZone');
+            // Check for stored API key
+            const storedKey = localStorage.getItem('apiKey');
+            const storedProvider = localStorage.getItem('apiProvider');
+            if (storedKey) {
+                document.getElementById('apiKey').value = storedKey;
+                apiKey = storedKey;
+            }
+            if (storedProvider) {
+                document.getElementById('apiProvider').value = storedProvider;
+                apiProvider = storedProvider;
+                toggleEndpointField();
+            }
             
-            vttInput.addEventListener('change', handleVttUpload);
-            transcriptDropZone.addEventListener('dragover', handleDragOver);
-            transcriptDropZone.addEventListener('dragleave', handleDragLeave);
-            transcriptDropZone.addEventListener('drop', handleVttDrop);
+            updateApiStatus();
+        });
+        
+        function setupEventListeners() {
+            // API key input
+            document.getElementById('apiKey').addEventListener('input', (e) => {
+                apiKey = e.target.value.trim();
+                localStorage.setItem('apiKey', apiKey);
+                updateApiStatus();
+            });
+            
+            // API provider
+            document.getElementById('apiProvider').addEventListener('change', (e) => {
+                apiProvider = e.target.value;
+                localStorage.setItem('apiProvider', apiProvider);
+                toggleEndpointField();
+                updateApiStatus();
+            });
+            
+            // Azure endpoint
+            document.getElementById('apiEndpoint').addEventListener('input', (e) => {
+                apiEndpoint = e.target.value.trim();
+                localStorage.setItem('apiEndpoint', apiEndpoint);
+            });
             
             // Chat input
             const chatInput = document.getElementById('chatInput');
             chatInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') handleSend();
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSend();
+                }
             });
             
-            // Auto-load embedded VTT if exists
-            loadEmbeddedTranscript();
-        });
-        
-        function handleDragOver(e) {
-            e.preventDefault();
-            e.currentTarget.classList.add('dragover');
-        }
-        
-        function handleDragLeave(e) {
-            e.currentTarget.classList.remove('dragover');
-        }
-        
-        function handleVideoDrop(e) {
-            e.preventDefault();
-            e.currentTarget.classList.remove('dragover');
-            const file = e.dataTransfer.files[0];
-            if (file && file.type.startsWith('video/')) {
-                loadVideo(file);
-            }
-        }
-        
-        function handleVideoUpload(e) {
-            const file = e.target.files[0];
-            if (file) loadVideo(file);
-        }
-        
-        function loadVideo(file) {
-            const url = URL.createObjectURL(file);
-            videoPlayer.src = url;
-            videoPlayer.style.display = 'block';
-            document.getElementById('videoPlaceholder').style.display = 'none';
-        }
-        
-        function handleVttDrop(e) {
-            e.preventDefault();
-            e.currentTarget.classList.remove('dragover');
-            const file = e.dataTransfer.files[0];
-            if (file && file.name.endsWith('.vtt')) {
-                const reader = new FileReader();
-                reader.onload = (event) => parseVTT(event.target.result);
-                reader.readAsText(file);
-            }
-        }
-        
-        function handleVttUpload(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (event) => parseVTT(event.target.result);
-                reader.readAsText(file);
-            }
-        }
-        
-        function parseVTT(content) {
-            const lines = content.split('\n');
-            transcriptSegments = [];
+            document.getElementById('sendBtn').addEventListener('click', handleSend);
             
-            let currentSegment = null;
+            // Video events
+            videoPlayer.addEventListener('timeupdate', handleTimeUpdate);
+            videoPlayer.addEventListener('ended', handleVideoEnded);
             
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i].trim();
+            // Timeline click
+            document.getElementById('timeline').addEventListener('click', handleTimelineClick);
+        }
+        
+        function toggleEndpointField() {
+            const endpointField = document.getElementById('apiEndpoint');
+            endpointField.style.display = apiProvider === 'azure' ? 'block' : 'none';
+            
+            const storedEndpoint = localStorage.getItem('apiEndpoint');
+            if (storedEndpoint) {
+                endpointField.value = storedEndpoint;
+                apiEndpoint = storedEndpoint;
+            }
+        }
+        
+        function updateApiStatus() {
+            const status = document.getElementById('apiStatus');
+            const chatInput = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendBtn');
+            
+            const isValid = apiKey.length > 10 && 
+                (apiProvider === 'openai' || (apiProvider === 'azure' && apiEndpoint));
+            
+            status.classList.toggle('connected', isValid);
+            chatInput.disabled = !isValid || segments.length === 0;
+            sendBtn.disabled = !isValid || segments.length === 0;
+            
+            if (isValid && segments.length > 0) {
+                chatInput.placeholder = "Ask about the training video...";
+            } else if (!isValid) {
+                chatInput.placeholder = "Enter API key to start chatting...";
+            }
+        }
+        
+        // === MANIFEST & VIDEO LOADING ===
+        async function loadManifest() {
+            try {
+                const response = await fetch(CONFIG.manifestUrl);
+                manifest = await response.json();
                 
-                // Check for timestamp line
-                const timestampMatch = line.match(/(\d{2}:\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}\.\d{3})/);
-                if (timestampMatch) {
-                    if (currentSegment && currentSegment.text) {
-                        transcriptSegments.push(currentSegment);
-                    }
-                    currentSegment = {
-                        start: parseTimestamp(timestampMatch[1]),
-                        end: parseTimestamp(timestampMatch[2]),
-                        startFormatted: timestampMatch[1],
-                        endFormatted: timestampMatch[2],
-                        speaker: '',
-                        text: ''
-                    };
-                    continue;
+                segments = manifest.segments;
+                chunks = manifest.chunks;
+                totalDuration = chunks.length > 0 ? chunks[chunks.length - 1].original_end : 0;
+                
+                renderTranscript();
+                updateStats();
+                updateApiStatus();
+                
+                // Load first chunk
+                if (chunks.length > 0) {
+                    loadChunk(0);
                 }
                 
-                // Check for speaker tag
-                if (currentSegment && line.startsWith('<v ')) {
-                    const speakerMatch = line.match(/<v ([^>]+)>/);
-                    if (speakerMatch) {
-                        currentSegment.speaker = speakerMatch[1].replace(/\s*\([^)]+\)/, '').trim();
+                document.getElementById('videoLoading').style.display = 'none';
+                
+            } catch (error) {
+                console.error('Failed to load manifest:', error);
+                document.getElementById('videoLoading').innerHTML = 
+                    '<p style="color: #ef4444">❌ Failed to load video. Make sure manifest.json exists.</p>';
+            }
+        }
+        
+        function loadChunk(index) {
+            if (index < 0 || index >= chunks.length || index === currentChunkIndex) return;
+            
+            const chunk = chunks[index];
+            currentChunkIndex = index;
+            
+            videoPlayer.src = CONFIG.chunksBaseUrl + chunk.file;
+            document.getElementById('chunkIndicator').textContent = 
+                `Chunk ${index + 1}/${chunks.length} | ${formatTime(chunk.original_start)}`;
+        }
+        
+        function handleVideoEnded() {
+            // Auto-load next chunk
+            if (currentChunkIndex < chunks.length - 1) {
+                loadChunk(currentChunkIndex + 1);
+                videoPlayer.play();
+            }
+        }
+        
+        function handleTimeUpdate() {
+            if (currentChunkIndex < 0) return;
+            
+            const chunk = chunks[currentChunkIndex];
+            const globalTime = chunk.original_start + videoPlayer.currentTime;
+            
+            // Update timeline
+            const progress = (globalTime / totalDuration) * 100;
+            document.getElementById('timelineProgress').style.width = `${progress}%`;
+            
+            // Highlight current segment
+            highlightCurrentSegment(globalTime);
+        }
+        
+        function handleTimelineClick(e) {
+            const rect = e.target.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            const targetTime = percent * totalDuration;
+            
+            seekToGlobalTime(targetTime);
+        }
+        
+        function seekToGlobalTime(globalTime) {
+            // Find the right chunk
+            for (let i = 0; i < chunks.length; i++) {
+                const chunk = chunks[i];
+                if (globalTime >= chunk.original_start && globalTime < chunk.original_end) {
+                    const localTime = globalTime - chunk.original_start;
+                    
+                    if (i !== currentChunkIndex) {
+                        loadChunk(i);
+                        videoPlayer.addEventListener('loadeddata', function onLoad() {
+                            videoPlayer.currentTime = localTime;
+                            videoPlayer.play();
+                            videoPlayer.removeEventListener('loadeddata', onLoad);
+                        });
+                    } else {
+                        videoPlayer.currentTime = localTime;
+                        videoPlayer.play();
                     }
-                    // Extract text
-                    let text = line.replace(/<v [^>]+>/, '').replace(/<\/v>/, '').trim();
-                    currentSegment.text = (currentSegment.text + ' ' + text).trim();
-                } else if (currentSegment && line && !line.includes('-->') && !line.match(/^[a-f0-9-]+\/\d+/)) {
-                    // Continuation of text
-                    let text = line.replace(/<v [^>]+>/, '').replace(/<\/v>/, '').trim();
-                    if (text) {
-                        currentSegment.text = (currentSegment.text + ' ' + text).trim();
-                    }
+                    
+                    return;
                 }
             }
-            
-            // Add last segment
-            if (currentSegment && currentSegment.text) {
-                transcriptSegments.push(currentSegment);
-            }
-            
-            // Merge consecutive segments from same speaker
-            transcriptSegments = mergeSegments(transcriptSegments);
-            
-            renderTranscript();
-            updateStats();
-            enableChat();
         }
         
-        function mergeSegments(segments) {
-            if (segments.length === 0) return segments;
-            
-            const merged = [];
-            let current = { ...segments[0] };
-            
-            for (let i = 1; i < segments.length; i++) {
-                const seg = segments[i];
-                // Merge if same speaker and within 2 seconds
-                if (seg.speaker === current.speaker && (seg.start - current.end) < 2) {
-                    current.end = seg.end;
-                    current.endFormatted = seg.endFormatted;
-                    current.text += ' ' + seg.text;
-                } else {
-                    merged.push(current);
-                    current = { ...seg };
-                }
-            }
-            merged.push(current);
-            
-            return merged;
-        }
-        
-        function parseTimestamp(ts) {
-            const parts = ts.split(':');
-            const hours = parseInt(parts[0]);
-            const minutes = parseInt(parts[1]);
-            const seconds = parseFloat(parts[2]);
-            return hours * 3600 + minutes * 60 + seconds;
-        }
-        
-        function formatTime(seconds) {
-            const h = Math.floor(seconds / 3600);
-            const m = Math.floor((seconds % 3600) / 60);
-            const s = Math.floor(seconds % 60);
-            return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-        }
-        
+        // === TRANSCRIPT ===
         function renderTranscript() {
             const container = document.getElementById('transcriptContent');
             container.innerHTML = '';
             
-            transcriptSegments.forEach((seg, index) => {
+            segments.forEach((seg, index) => {
                 const div = document.createElement('div');
                 div.className = 'transcript-segment';
                 div.dataset.index = index;
+                div.dataset.start = seg.original_start;
                 div.innerHTML = `
-                    <span class="segment-time">${formatTime(seg.start)}</span>
+                    <span class="segment-time">${formatTime(seg.original_start)}</span>
                     <span class="segment-speaker">${seg.speaker}</span>
                     <div class="segment-text">${seg.text}</div>
                 `;
-                div.onclick = () => seekTo(seg.start, index);
+                div.onclick = () => {
+                    seekToGlobalTime(seg.original_start);
+                    highlightSegment(index);
+                };
                 container.appendChild(div);
             });
         }
         
-        function updateStats() {
-            const speakers = new Set(transcriptSegments.map(s => s.speaker));
-            const duration = transcriptSegments.length > 0 
-                ? transcriptSegments[transcriptSegments.length - 1].end 
-                : 0;
-            
-            document.getElementById('segmentCount').textContent = `${transcriptSegments.length} segments`;
-            document.getElementById('speakerCount').textContent = `${speakers.size} speakers`;
-            document.getElementById('duration').textContent = formatTime(duration);
-        }
-        
-        function enableChat() {
-            document.getElementById('chatInput').disabled = false;
-            document.getElementById('sendBtn').disabled = false;
-            
-            addMessage('assistant', `✅ Transcript loaded! Found ${transcriptSegments.length} segments. Ask me anything about the content!`);
-        }
-        
-        function seekTo(time, index) {
-            if (videoPlayer && videoPlayer.src) {
-                videoPlayer.currentTime = time;
-                videoPlayer.play();
+        function highlightCurrentSegment(globalTime) {
+            // Find segment at current time
+            for (let i = 0; i < segments.length; i++) {
+                const seg = segments[i];
+                if (globalTime >= seg.original_start && globalTime < seg.original_end) {
+                    highlightSegment(i, false);
+                    return;
+                }
             }
-            
-            // Highlight active segment
+        }
+        
+        function highlightSegment(index, scroll = true) {
             document.querySelectorAll('.transcript-segment').forEach(el => {
                 el.classList.remove('active');
             });
-            const segments = document.querySelectorAll('.transcript-segment');
-            if (segments[index]) {
-                segments[index].classList.add('active');
-                segments[index].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            const segmentEls = document.querySelectorAll('.transcript-segment');
+            if (segmentEls[index]) {
+                segmentEls[index].classList.add('active');
+                if (scroll) {
+                    segmentEls[index].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
             }
         }
         
-        function handleSend() {
+        function highlightSearchResults(indices) {
+            document.querySelectorAll('.transcript-segment').forEach(el => {
+                el.classList.remove('highlighted');
+            });
+            
+            const segmentEls = document.querySelectorAll('.transcript-segment');
+            indices.forEach(i => {
+                if (segmentEls[i]) {
+                    segmentEls[i].classList.add('highlighted');
+                }
+            });
+            
+            if (indices.length > 0 && segmentEls[indices[0]]) {
+                segmentEls[indices[0]].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+        
+        function updateStats() {
+            const speakers = new Set(segments.map(s => s.speaker));
+            
+            document.getElementById('segmentCount').textContent = `${segments.length} segments`;
+            document.getElementById('speakerCount').textContent = `${speakers.size} speakers`;
+            document.getElementById('duration').textContent = formatTime(totalDuration);
+        }
+        
+        // === CHAT WITH LLM ===
+        async function handleSend() {
             const input = document.getElementById('chatInput');
             const query = input.value.trim();
             if (!query) return;
             
             addMessage('user', query);
             input.value = '';
+            input.disabled = true;
+            document.getElementById('sendBtn').disabled = true;
             
-            // Show loading
-            const loadingId = showLoading();
+            const loadingEl = showLoading();
             
-            // Process query
-            setTimeout(() => {
-                hideLoading(loadingId);
-                const response = processQuery(query);
-                addMessage('assistant', response);
-            }, 500);
+            try {
+                const response = await queryLLM(query);
+                hideLoading(loadingEl);
+                addMessage('assistant', response.answer, response.timestamps);
+                
+                // Highlight relevant segments
+                if (response.segmentIndices && response.segmentIndices.length > 0) {
+                    highlightSearchResults(response.segmentIndices);
+                }
+                
+            } catch (error) {
+                hideLoading(loadingEl);
+                addMessage('error', `Error: ${error.message}. Please check your API key and try again.`);
+            }
+            
+            input.disabled = false;
+            document.getElementById('sendBtn').disabled = false;
+            input.focus();
         }
         
-        function processQuery(query) {
-            const queryLower = query.toLowerCase();
+        async function queryLLM(userQuery) {
+            // Build context from transcript
+            const transcriptContext = buildTranscriptContext(userQuery);
             
-            // Check for summary/topics question
-            if (queryLower.includes('topic') || queryLower.includes('about') || queryLower.includes('summary') || queryLower.includes('overview')) {
-                return generateTopicSummary();
+            // System prompt
+            const systemPrompt = `You are an AI assistant helping users understand a training video. 
+You have access to the full transcript of the video with timestamps and speaker information.
+
+When answering questions:
+1. Base your answers on the transcript content provided
+2. Always cite specific timestamps when referencing content (format: [HH:MM:SS])
+3. Mention the speaker when relevant
+4. Be concise but informative
+5. If the information isn't in the transcript, say so
+
+IMPORTANT: When you reference specific parts of the video, always include the timestamp in brackets like [00:05:30] so users can click to jump to that section.`;
+
+            const messages = [
+                { role: 'system', content: systemPrompt },
+                { role: 'user', content: `Here is the relevant transcript context:\n\n${transcriptContext}\n\n---\n\nUser question: ${userQuery}` }
+            ];
+            
+            // Add conversation history for context
+            conversationHistory.push({ role: 'user', content: userQuery });
+            
+            let response;
+            if (apiProvider === 'openai') {
+                response = await callOpenAI(messages);
+            } else {
+                response = await callAzureOpenAI(messages);
             }
             
-            // Check for speaker stats
-            if (queryLower.includes('who spoke') || queryLower.includes('speaker') || queryLower.includes('talking')) {
-                return generateSpeakerStats();
-            }
+            conversationHistory.push({ role: 'assistant', content: response });
             
-            // Search for relevant segments
-            const results = searchTranscript(query);
-            
-            if (results.length === 0) {
-                return `I couldn't find any segments matching "${query}". Try different keywords or ask about topics, speakers, or specific content.`;
-            }
-            
-            // Highlight matching segments
-            highlightSegments(results.map(r => r.index));
-            
-            // Build response
-            let response = `Found ${results.length} relevant segment${results.length > 1 ? 's' : ''}:\n\n`;
-            
-            results.slice(0, 5).forEach((result, i) => {
-                const seg = result.segment;
-                const timestamp = formatTime(seg.start);
-                response += `<span class="message-timestamp" onclick="seekTo(${seg.start}, ${result.index})">${timestamp}</span>`;
-                response += `**${seg.speaker}**: "${truncate(seg.text, 150)}"\n\n`;
+            // Extract timestamps and find segment indices
+            const timestampMatches = response.match(/\[(\d{1,2}:\d{2}:\d{2})\]/g) || [];
+            const timestamps = timestampMatches.map(t => {
+                const time = t.replace(/[\[\]]/g, '');
+                return { formatted: time, seconds: parseTimestamp(time) };
             });
             
-            if (results.length > 5) {
-                response += `...and ${results.length - 5} more matches. Click a timestamp to jump to that section!`;
-            }
+            const segmentIndices = findRelevantSegments(userQuery);
             
-            return response;
+            return {
+                answer: response,
+                timestamps,
+                segmentIndices
+            };
         }
         
-        function searchTranscript(query) {
-            const queryWords = query.toLowerCase().split(/\s+/).filter(w => w.length > 2);
-            const results = [];
+        function buildTranscriptContext(query) {
+            // Find most relevant segments for the query
+            const relevant = findRelevantSegments(query, 20);
             
-            transcriptSegments.forEach((seg, index) => {
+            // Build context string
+            let context = '';
+            relevant.forEach(idx => {
+                const seg = segments[idx];
+                context += `[${formatTime(seg.original_start)}] ${seg.speaker}: ${seg.text}\n\n`;
+            });
+            
+            // If no specific matches, include a sample from throughout
+            if (relevant.length === 0) {
+                const step = Math.floor(segments.length / 20);
+                for (let i = 0; i < segments.length; i += step) {
+                    const seg = segments[i];
+                    context += `[${formatTime(seg.original_start)}] ${seg.speaker}: ${seg.text}\n\n`;
+                }
+            }
+            
+            return context;
+        }
+        
+        function findRelevantSegments(query, limit = 10) {
+            const queryWords = query.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+            const scores = [];
+            
+            segments.forEach((seg, index) => {
                 const text = seg.text.toLowerCase();
                 const speaker = seg.speaker.toLowerCase();
                 
@@ -729,110 +910,88 @@
                     if (speaker.includes(word)) score += 1;
                 });
                 
-                // Exact phrase match gets bonus
                 if (text.includes(query.toLowerCase())) score += 5;
                 
                 if (score > 0) {
-                    results.push({ segment: seg, index, score });
+                    scores.push({ index, score });
                 }
             });
             
-            return results.sort((a, b) => b.score - a.score);
+            return scores
+                .sort((a, b) => b.score - a.score)
+                .slice(0, limit)
+                .map(s => s.index);
         }
         
-        function highlightSegments(indices) {
-            document.querySelectorAll('.transcript-segment').forEach(el => {
-                el.classList.remove('highlighted');
+        async function callOpenAI(messages) {
+            const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${apiKey}`
+                },
+                body: JSON.stringify({
+                    model: CONFIG.defaultModel,
+                    messages,
+                    temperature: 0.7,
+                    max_tokens: 1000
+                })
             });
             
-            const segments = document.querySelectorAll('.transcript-segment');
-            indices.forEach(i => {
-                if (segments[i]) {
-                    segments[i].classList.add('highlighted');
-                }
-            });
-            
-            // Scroll to first match
-            if (indices.length > 0 && segments[indices[0]]) {
-                segments[indices[0]].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error?.message || 'API request failed');
             }
+            
+            const data = await response.json();
+            return data.choices[0].message.content;
         }
         
-        function generateTopicSummary() {
-            // Simple keyword extraction
-            const allText = transcriptSegments.map(s => s.text).join(' ').toLowerCase();
-            const words = allText.split(/\s+/);
-            const wordFreq = {};
+        async function callAzureOpenAI(messages) {
+            const url = `${apiEndpoint}/openai/deployments/gpt-4/chat/completions?api-version=${CONFIG.azureApiVersion}`;
             
-            const stopWords = new Set(['the', 'and', 'for', 'that', 'with', 'you', 'have', 'this', 'are', 'was', 'but', 'not', 'what', 'from', 'they', 'will', 'would', 'could', 'about', 'just', 'like', 'know', 'going', 'gonna', 'okay', 'yeah', 'think', 'really', 'well', 'also', 'into', 'some', 'there', 'been', 'were', 'being', 'their', 'which', 'when', 'your', 'more', 'them', 'then', 'than', 'these', 'those', 'other', 'very', 'here', 'where', 'want', 'said']);
-            
-            words.forEach(word => {
-                if (word.length > 4 && !stopWords.has(word)) {
-                    wordFreq[word] = (wordFreq[word] || 0) + 1;
-                }
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'api-key': apiKey
+                },
+                body: JSON.stringify({
+                    messages,
+                    temperature: 0.7,
+                    max_tokens: 1000
+                })
             });
             
-            const topWords = Object.entries(wordFreq)
-                .sort((a, b) => b[1] - a[1])
-                .slice(0, 15)
-                .map(([word, count]) => word);
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error?.message || 'API request failed');
+            }
             
-            const speakers = [...new Set(transcriptSegments.map(s => s.speaker))];
-            const duration = transcriptSegments.length > 0 
-                ? transcriptSegments[transcriptSegments.length - 1].end 
-                : 0;
-            
-            return `📊 **Transcript Overview**\n\n` +
-                `**Duration:** ${formatTime(duration)}\n` +
-                `**Segments:** ${transcriptSegments.length}\n` +
-                `**Speakers:** ${speakers.join(', ')}\n\n` +
-                `**Key Topics:** ${topWords.slice(0, 10).join(', ')}\n\n` +
-                `Ask me to find specific sections or topics!`;
+            const data = await response.json();
+            return data.choices[0].message.content;
         }
         
-        function generateSpeakerStats() {
-            const speakerStats = {};
-            
-            transcriptSegments.forEach(seg => {
-                if (!speakerStats[seg.speaker]) {
-                    speakerStats[seg.speaker] = { words: 0, segments: 0, time: 0 };
-                }
-                speakerStats[seg.speaker].words += seg.text.split(/\s+/).length;
-                speakerStats[seg.speaker].segments += 1;
-                speakerStats[seg.speaker].time += (seg.end - seg.start);
-            });
-            
-            const sorted = Object.entries(speakerStats)
-                .sort((a, b) => b[1].time - a[1].time);
-            
-            let response = `👥 **Speaker Statistics**\n\n`;
-            
-            sorted.forEach(([speaker, stats]) => {
-                response += `**${speaker}**\n`;
-                response += `• Speaking time: ${formatTime(stats.time)}\n`;
-                response += `• Words: ~${stats.words}\n`;
-                response += `• Segments: ${stats.segments}\n\n`;
-            });
-            
-            return response;
-        }
-        
-        function truncate(text, maxLength) {
-            if (text.length <= maxLength) return text;
-            return text.substr(0, maxLength) + '...';
-        }
-        
-        function addMessage(type, content) {
+        // === UI HELPERS ===
+        function addMessage(type, content, timestamps = []) {
             const container = document.getElementById('chatMessages');
             const div = document.createElement('div');
             div.className = `message ${type}`;
             
-            // Parse markdown-like formatting
-            content = content
+            // Convert timestamps to clickable links
+            let processedContent = content;
+            const timestampRegex = /\[(\d{1,2}:\d{2}:\d{2})\]/g;
+            processedContent = processedContent.replace(timestampRegex, (match, time) => {
+                const seconds = parseTimestamp(time);
+                return `<span class="timestamp-link" onclick="seekToGlobalTime(${seconds})">${time}</span>`;
+            });
+            
+            // Basic markdown formatting
+            processedContent = processedContent
                 .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
                 .replace(/\n/g, '<br>');
             
-            div.innerHTML = content;
+            div.innerHTML = processedContent;
             container.appendChild(div);
             container.scrollTop = container.scrollHeight;
         }
@@ -846,30 +1005,38 @@
                 <div class="loading-dots">
                     <span></span><span></span><span></span>
                 </div>
-                Searching transcript...
+                <span>Thinking...</span>
             `;
             container.appendChild(div);
             container.scrollTop = container.scrollHeight;
-            return div.id;
+            return div;
         }
         
-        function hideLoading(id) {
-            const el = document.getElementById(id);
-            if (el) el.remove();
-        }
-        
-        // Try to load embedded transcript (for GitHub Pages deployment)
-        async function loadEmbeddedTranscript() {
-            try {
-                const response = await fetch('GitHub Copilot Excitement Day Kickoff.vtt');
-                if (response.ok) {
-                    const content = await response.text();
-                    parseVTT(content);
-                }
-            } catch (e) {
-                // No embedded transcript, user will upload
+        function hideLoading(el) {
+            if (el && el.parentNode) {
+                el.parentNode.removeChild(el);
             }
         }
+        
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = Math.floor(seconds % 60);
+            return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+        
+        function parseTimestamp(ts) {
+            const parts = ts.split(':');
+            if (parts.length === 3) {
+                return parseInt(parts[0]) * 3600 + parseInt(parts[1]) * 60 + parseFloat(parts[2]);
+            } else if (parts.length === 2) {
+                return parseInt(parts[0]) * 60 + parseFloat(parts[1]);
+            }
+            return parseFloat(ts);
+        }
+        
+        // Make seekToGlobalTime available globally for onclick handlers
+        window.seekToGlobalTime = seekToGlobalTime;
     </script>
 </body>
 </html>
