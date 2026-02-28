@@ -5,8 +5,7 @@ app.http('chat', {
     authLevel: 'anonymous',
     handler: async (request, context) => {
         // CORS headers
-        const headers = {
-            'Content-Type': 'application/json',
+        const corsHeaders = {
             'Access-Control-Allow-Origin': '*',
             'Access-Control-Allow-Methods': 'POST, OPTIONS',
             'Access-Control-Allow-Headers': 'Content-Type'
@@ -14,7 +13,7 @@ app.http('chat', {
 
         // Handle preflight
         if (request.method === 'OPTIONS') {
-            return { status: 204, headers };
+            return { status: 204, headers: corsHeaders };
         }
 
         try {
@@ -22,12 +21,12 @@ app.http('chat', {
             const endpoint = process.env.AZURE_OPENAI_ENDPOINT;
             const apiKey = process.env.AZURE_OPENAI_API_KEY;
             const deployment = process.env.AZURE_OPENAI_DEPLOYMENT || 'gpt-4.1';
-            const apiVersion = process.env.AZURE_OPENAI_API_VERSION || '2024-02-15-preview';
+            const apiVersion = process.env.AZURE_OPENAI_API_VERSION || '2025-04-01-preview';
 
             if (!endpoint || !apiKey) {
                 return {
                     status: 500,
-                    headers,
+                    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
                     body: JSON.stringify({ error: 'API not configured' })
                 };
             }
@@ -39,12 +38,12 @@ app.http('chat', {
             if (!messages || !Array.isArray(messages)) {
                 return {
                     status: 400,
-                    headers,
+                    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
                     body: JSON.stringify({ error: 'Messages array required' })
                 };
             }
 
-            // Call Azure OpenAI
+            // Call Azure OpenAI with streaming
             const url = `${endpoint}/openai/deployments/${deployment}/chat/completions?api-version=${apiVersion}`;
             
             const response = await fetch(url, {
@@ -55,8 +54,8 @@ app.http('chat', {
                 },
                 body: JSON.stringify({
                     messages,
-                    temperature: 0.7,
-                    max_tokens: 1500
+                    max_completion_tokens: 2500,
+                    stream: true
                 })
             });
 
@@ -65,27 +64,28 @@ app.http('chat', {
                 context.log('Azure OpenAI Error:', errorData);
                 return {
                     status: response.status,
-                    headers,
+                    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
                     body: JSON.stringify({ error: 'AI service error', details: errorData })
                 };
             }
 
-            const data = await response.json();
-            
+            // Stream SSE response back to client
             return {
                 status: 200,
-                headers,
-                body: JSON.stringify({
-                    content: data.choices[0].message.content,
-                    usage: data.usage
-                })
+                headers: {
+                    ...corsHeaders,
+                    'Content-Type': 'text/event-stream',
+                    'Cache-Control': 'no-cache',
+                    'Connection': 'keep-alive'
+                },
+                body: response.body
             };
 
         } catch (error) {
             context.log('Error:', error);
             return {
                 status: 500,
-                headers,
+                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
                 body: JSON.stringify({ error: error.message })
             };
         }

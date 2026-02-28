@@ -1,4 +1,14 @@
 {
+  "id": "copilot-day",
+  "title": "GitHub Copilot Excitement Day Kickoff",
+  "description": "An interactive session exploring GitHub Copilot's latest features including agents, code generation, and AI-powered development workflows.",
+  "suggestions": [
+    "What were the main topics?",
+    "What about Copilot agents?",
+    "Summarise the key takeaways",
+    "Who were the speakers?"
+  ],
+  "keywords": ["copilot", "github", "agent", "ai", "automation", "code", "development", "microsoft", "avanade"],
   "created": "2026-02-07T05:59:40.263853",
   "original_video": "GitHub Copilot Excitement Day Kickoff-20260206_131137-Meeting Recording.mp4",
   "total_chunks": 161,

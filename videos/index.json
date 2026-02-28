@@ -1,0 +1,11 @@
+{
+  "videos": [
+    {
+      "id": "copilot-day",
+      "title": "GitHub Copilot Excitement Day Kickoff",
+      "description": "An interactive session exploring GitHub Copilot's latest features including agents, code generation, and AI-powered development workflows.",
+      "segments": 1704,
+      "chunks": 161
+    }
+  ]
+}

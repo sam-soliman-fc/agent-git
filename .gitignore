@@ -5,5 +5,14 @@ GitHub Copilot Excitement Day Kickoff-20260206_131137-Meeting Recording.mp4
 api/local.settings.json
 local.settings.json
 
+# Backups
+*.backup
+
+# Dev server
+dev-server.js
+
 # Node.js
 node_modules/
+
+# Upload temp files
+_uploads/

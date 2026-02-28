@@ -1,0 +1,1697 @@
+WEBVTT
+
+
+00:00:00.400 --> 00:00:06.400
+take a person out of doing that role and get that agentic AI to kind of step in and do that.
+
+00:00:06.400 --> 00:00:10.400
+So we are working with some pilots that may have come on in.
+
+00:00:10.400 --> 00:00:20.400
+And so we are, as Tristan said, we're probably in this nascent sea and that's from a servicing point of view.
+
+00:00:20.400 --> 00:00:26.400
+We've also got other pilots running where we are looking at how can we do,
+
+00:00:26.400 --> 00:00:31.400
+and this is actually an opportunity where we're working with Microsoft,
+
+00:00:31.400 --> 00:00:38.400
+is around email detection and understanding the sentiment and then taking actions based on that.
+
+00:00:38.400 --> 00:00:43.400
+Is there, so for example, quoting back to a customer,
+
+00:00:43.400 --> 00:00:50.400
+so we're working with a couple of pilots on that where it's in parallel with Microsoft that I'm going to see.
+
+00:00:50.400 --> 00:00:53.400
+You've got that in chat as well, don't you?
+
+00:00:54.400 --> 00:00:58.400
+Yes, yeah, co-pilot.
+
+00:00:58.400 --> 00:01:04.400
+So, but email is the big one, particularly in a corporate context where,
+
+00:01:04.400 --> 00:01:08.400
+and this is probably the most interest has been seen at the moment,
+
+00:01:08.400 --> 00:01:13.400
+is obviously you've got customers who only engage with your OVT,
+
+00:01:13.400 --> 00:01:16.400
+but then you still have some that are going through email.
+
+00:01:16.400 --> 00:01:20.400
+So how can you take that effort out to the call centres
+
+00:01:20.400 --> 00:01:25.400
+and have them not only detect the email, but then also make the recommendations
+
+00:01:25.400 --> 00:01:30.400
+and then from those recommendations go and make the booking as well without any interaction.
+
+00:01:30.400 --> 00:01:36.400
+So they're all different things that we're working on in isolated use cases,
+
+00:01:36.400 --> 00:01:39.400
+and then as Tristan mentioned, we've got MCB servers,
+
+00:01:39.400 --> 00:01:42.400
+which are fairly rudimentary at the moment,
+
+00:01:42.400 --> 00:01:49.400
+because they're, again, what are the right use cases that people can bump into.
+
+00:01:49.400 --> 00:01:52.400
+Yeah, and obviously you've got to manage the downside risk, right?
+
+00:01:52.400 --> 00:02:00.400
+If you go too big and it falls over, then yeah, it's small, cautious steps.
+
+00:02:00.400 --> 00:02:05.400
+Well, I mean, as a company, we are on the side of caution.
+
+00:02:05.400 --> 00:02:07.400
+I mean, we're not a speedboat, right?
+
+00:02:07.400 --> 00:02:09.400
+We would love to be sometimes, but we're not.
+
+00:02:09.400 --> 00:02:12.400
+And AI is a speedboat, and they all require a speedboat right now,
+
+00:02:12.400 --> 00:02:14.400
+and they're stored to be more or less accurate.
+
+00:02:14.400 --> 00:02:16.400
+So how do we transition and how do we,
+
+00:02:16.400 --> 00:02:22.400
+and that's why we're setting up these different pockets of dedicated AI business unit
+
+00:02:22.400 --> 00:02:25.400
+from all over the world to look at exactly what's out there
+
+00:02:25.400 --> 00:02:29.400
+and how we can best leverage and combine with our existing assets,
+
+00:02:29.400 --> 00:02:32.400
+what we can build on top, maybe we'll be doing M&A, I don't know.
+
+00:02:32.400 --> 00:02:37.400
+These are the sort of things that are being looked at at a corporate level.
+
+00:02:37.400 --> 00:02:41.400
+So yeah, it's kind of waiting to see for not too long.
+
+00:02:41.400 --> 00:02:43.400
+Yeah.
+
+00:02:43.400 --> 00:02:44.400
+Okay.
+
+00:02:44.400 --> 00:02:49.400
+And what about, I guess, the more kind of business model changes,
+
+00:02:49.400 --> 00:02:52.400
+and you might not even be able to talk about what you guys have been thinking about,
+
+00:02:52.400 --> 00:03:00.400
+but has there been much from thinking around how do we approach trouble differently?
+
+00:03:00.400 --> 00:03:05.400
+How do we overcome some of the challenges in servicing,
+
+00:03:05.400 --> 00:03:10.400
+but not just potentially piecemeal, but kind of thinking, you said it before,
+
+00:03:10.400 --> 00:03:11.400
+it's like an oil tanker.
+
+00:03:11.400 --> 00:03:13.400
+So that's the existing organization.
+
+00:03:13.400 --> 00:03:18.400
+If we kind of went outside of that and go, well, let's kind of try to reinvent
+
+00:03:18.400 --> 00:03:25.400
+how we search and book and fulfill and service.
+
+00:03:25.400 --> 00:03:29.400
+They're the conversations I'm trying to have,
+
+00:03:29.400 --> 00:03:34.400
+but I know everyone's a bit, at the moment, it's a big risk,
+
+00:03:34.400 --> 00:03:38.400
+and obviously we don't, not everyone has that risk appetite,
+
+00:03:39.400 --> 00:03:42.400
+and we've got to also take things cautiously,
+
+00:03:42.400 --> 00:03:48.400
+but is there much that you can share anyway?
+
+00:03:48.400 --> 00:03:50.400
+We're a B2B company, right?
+
+00:03:50.400 --> 00:03:51.400
+No, I know.
+
+00:03:51.400 --> 00:03:55.400
+We're trying to provide you guys with solutions so that you can be effective,
+
+00:03:55.400 --> 00:03:57.400
+but you don't have to be ready for that change.
+
+00:03:57.400 --> 00:04:01.400
+I mean, what we see is, if you look at the existing flow,
+
+00:04:01.400 --> 00:04:04.400
+I don't think it's really the top of the funnel that's been affected at the moment,
+
+00:04:04.400 --> 00:04:07.400
+because that's the kind of the easy part for them.
+
+00:04:07.400 --> 00:04:11.400
+I mean, I can search stuff quickly on GBT or whatever,
+
+00:04:11.400 --> 00:04:12.400
+and like the last set was asked,
+
+00:04:12.400 --> 00:04:15.400
+but they don't really come from this media or somebody else, right?
+
+00:04:15.400 --> 00:04:18.400
+The question is, okay, the fulfillment, particularly the payment,
+
+00:04:18.400 --> 00:04:19.400
+that's the tricky part, right?
+
+00:04:19.400 --> 00:04:23.400
+So if someone can crack that, then that's going to work well.
+
+00:04:23.400 --> 00:04:27.400
+And I guess, sorry, where I was going with that is that, yeah,
+
+00:04:27.400 --> 00:04:29.400
+I mean, has there ever been any consideration,
+
+00:04:29.400 --> 00:04:33.400
+and I'm probably talking out of turn here around partnering with someone
+
+00:04:33.400 --> 00:04:35.400
+to look at, you know, how do we create,
+
+00:04:35.400 --> 00:04:38.400
+how do we have a go at creating an alternative business model
+
+00:04:38.400 --> 00:04:43.400
+that looks at that full value chain and look at disrupting ourselves?
+
+00:04:43.400 --> 00:04:45.400
+And again, I know I'm probably talking out of turn, but...
+
+00:04:45.400 --> 00:04:47.400
+Not at all, no.
+
+00:04:47.400 --> 00:04:51.400
+I think, you know, I said this to Magali earlier,
+
+00:04:51.400 --> 00:04:55.400
+one of the fears we have, which is probably an unfounded fear,
+
+00:04:55.400 --> 00:04:57.400
+and you just say you're B2B, not B2C,
+
+00:04:57.400 --> 00:04:59.400
+but you've got all your out-take carriers,
+
+00:04:59.400 --> 00:05:02.400
+you've got hotel platforms that you're doing for Marriott
+
+00:05:02.400 --> 00:05:05.400
+and who's the other one?
+
+00:05:05.400 --> 00:05:07.400
+ISG.
+
+00:05:07.400 --> 00:05:08.400
+Yeah, cool.
+
+00:05:08.400 --> 00:05:11.400
+So you've got all the data,
+
+00:05:11.400 --> 00:05:15.400
+you've got an incredible amount of content in data.
+
+00:05:15.400 --> 00:05:19.400
+So, yeah, how do we leverage that in this space?
+
+00:05:19.400 --> 00:05:21.400
+I think what you've got is really powerful,
+
+00:05:21.400 --> 00:05:23.400
+but we just need to...
+
+00:05:23.400 --> 00:05:28.400
+Yeah, look, I think on that, what's sort of been...
+
+00:05:29.400 --> 00:05:31.400
+There has been an element of reactivity,
+
+00:05:31.400 --> 00:05:34.400
+and it's been very much very use-case driven.
+
+00:05:34.400 --> 00:05:36.400
+So I'm trying to solve for this problem,
+
+00:05:36.400 --> 00:05:39.400
+which might impact down here.
+
+00:05:39.400 --> 00:05:41.400
+To my knowledge, it hasn't been tackled
+
+00:05:41.400 --> 00:05:45.400
+at what you're talking about at the overall business model level.
+
+00:05:45.400 --> 00:05:48.400
+There's certainly a lot of conversation I see online
+
+00:05:48.400 --> 00:05:51.400
+about the travel business model
+
+00:05:51.400 --> 00:05:54.400
+and what does this mean for travel.
+
+00:05:55.400 --> 00:05:57.400
+On LinkedIn, there's plenty of brands.
+
+00:05:57.400 --> 00:05:59.400
+I just stopped going on to LinkedIn.
+
+00:05:59.400 --> 00:06:01.400
+Yeah, I know you have to.
+
+00:06:01.400 --> 00:06:04.400
+We were in existence.
+
+00:06:04.400 --> 00:06:06.400
+Nice to know you.
+
+00:06:06.400 --> 00:06:10.400
+You see one little demo by Google,
+
+00:06:10.400 --> 00:06:13.400
+and everyone's like, oh, the travel industry's dead.
+
+00:06:13.400 --> 00:06:17.400
+It's all going to be done with agents, and I'm like...
+
+00:06:17.400 --> 00:06:20.400
+That content needs to come from somewhere.
+
+00:06:20.400 --> 00:06:23.400
+The commercial side of what that content means
+
+00:06:23.400 --> 00:06:26.400
+has got to come from somewhere.
+
+00:06:26.400 --> 00:06:28.400
+But yes, it's definitely...
+
+00:06:28.400 --> 00:06:31.400
+Yeah, and the servicing that we know is the rule,
+
+00:06:31.400 --> 00:06:35.400
+is the challenge for film and payments.
+
+00:06:38.400 --> 00:06:41.400
+We would quite like the existing business model.
+
+00:06:41.400 --> 00:06:43.400
+We don't want to change it.
+
+00:06:43.400 --> 00:06:45.400
+That's the concern.
+
+00:06:48.400 --> 00:06:51.400
+Well, you guys have got the majority of market share,
+
+00:06:51.400 --> 00:06:53.400
+don't you?
+
+00:06:53.400 --> 00:06:55.400
+What is it, about 60?
+
+00:06:55.400 --> 00:06:57.400
+Well, if you look at it,
+
+00:06:57.400 --> 00:06:59.400
+our distribution's around 50%.
+
+00:06:59.400 --> 00:07:02.400
+We're paying the same amount on IT now as well.
+
+00:07:02.400 --> 00:07:04.400
+We're trying to crack the hospitality space
+
+00:07:04.400 --> 00:07:06.400
+that's on IT.
+
+00:07:06.400 --> 00:07:09.400
+We're pretty well positioned.
+
+00:07:09.400 --> 00:07:12.400
+The risk is that eventually
+
+00:07:12.400 --> 00:07:14.400
+these agent-to-agent protocols come in,
+
+00:07:14.400 --> 00:07:16.400
+sit on top of all the content stats
+
+00:07:16.400 --> 00:07:18.400
+that we've been investing hundreds of millions
+
+00:07:18.400 --> 00:07:21.400
+in the Cherokee, if it's that one.
+
+00:07:21.400 --> 00:07:23.400
+So we have to be very smart about it
+
+00:07:23.400 --> 00:07:25.400
+and protect our existing assets
+
+00:07:25.400 --> 00:07:27.400
+and all the development we've done over the years.
+
+00:07:27.400 --> 00:07:29.400
+But by the same token, be relevant.
+
+00:07:29.400 --> 00:07:31.400
+And that's the tricky part.
+
+00:07:31.400 --> 00:07:34.400
+That's what we look at at the time.
+
+00:07:34.400 --> 00:07:38.400
+Yeah, and I think we've been really focused
+
+00:07:38.400 --> 00:07:41.400
+on tackling use case by use case.
+
+00:07:41.400 --> 00:07:44.400
+I think everyone wants to see
+
+00:07:44.400 --> 00:07:48.400
+that it can actually realize value.
+
+00:07:48.400 --> 00:07:51.400
+And as well, setting up the operations
+
+00:07:51.400 --> 00:07:53.400
+to be able to support it,
+
+00:07:53.400 --> 00:07:57.400
+all of the monitoring and taking everyone
+
+00:07:57.400 --> 00:07:59.400
+on that journey that it is now,
+
+00:07:59.400 --> 00:08:01.400
+it's no longer deterministic.
+
+00:08:01.400 --> 00:08:04.400
+It's probabilistic and it acts differently.
+
+00:08:04.400 --> 00:08:08.400
+And so how do we manage that in workflows
+
+00:08:08.400 --> 00:08:10.400
+that are very human-centric,
+
+00:08:10.400 --> 00:08:13.400
+that have been around for decades,
+
+00:08:13.400 --> 00:08:16.400
+that now you're putting an AI in the mix of it?
+
+00:08:16.400 --> 00:08:18.400
+So there's a lot of that,
+
+00:08:18.400 --> 00:08:21.400
+and just the cultural element of it as well.
+
+00:08:21.400 --> 00:08:24.400
+And so that has been a real focus for us.
+
+00:08:24.400 --> 00:08:27.400
+But I'm trying to, as much as possible,
+
+00:08:27.400 --> 00:08:29.400
+bring us out of the data,
+
+00:08:29.400 --> 00:08:31.400
+the use case by use case,
+
+00:08:31.400 --> 00:08:34.400
+and try to think a bit broader.
+
+00:08:34.400 --> 00:08:36.400
+But yeah, you can imagine it,
+
+00:08:36.400 --> 00:08:42.400
+but then delivering it is another challenge altogether.
+
+00:08:43.400 --> 00:08:45.400
+And getting the partners to do it as well,
+
+00:08:45.400 --> 00:08:48.400
+because I don't think it's a flight center on our own,
+
+00:08:48.400 --> 00:08:50.400
+just a couple of guys in a garage
+
+00:08:50.400 --> 00:08:52.400
+building out the new model for travel.
+
+00:08:52.400 --> 00:08:57.400
+I think it's very dependent on the right partners as well
+
+00:08:57.400 --> 00:08:58.400
+as part of that.
+
+00:08:58.400 --> 00:08:59.400
+Yeah.
+
+00:08:59.400 --> 00:09:02.400
+I mean, as a business, as an organization,
+
+00:09:02.400 --> 00:09:04.400
+we are moving towards...
+
+00:09:04.400 --> 00:09:07.400
+So we've been, for many, many years,
+
+00:09:07.400 --> 00:09:10.400
+distribution has been our biggest position.
+
+00:09:10.400 --> 00:09:11.400
+And as Tristan said,
+
+00:09:11.400 --> 00:09:15.400
+we've got 50% market share in that space now.
+
+00:09:15.400 --> 00:09:17.400
+But we have invested heavily in other areas,
+
+00:09:17.400 --> 00:09:20.400
+airlines, hospitality, payments,
+
+00:09:20.400 --> 00:09:22.400
+is an emerging business for us.
+
+00:09:22.400 --> 00:09:25.400
+And so we're building these pillars,
+
+00:09:25.400 --> 00:09:27.400
+and airports is probably the other one
+
+00:09:27.400 --> 00:09:29.400
+where we've now got a significant footprint.
+
+00:09:29.400 --> 00:09:31.400
+So RISI airports are a good example.
+
+00:09:31.400 --> 00:09:33.400
+Yeah, all of the technology
+
+00:09:33.400 --> 00:09:35.400
+that's going into the new terminal there,
+
+00:09:35.400 --> 00:09:36.400
+that's 100% our technology.
+
+00:09:36.400 --> 00:09:37.400
+Really?
+
+00:09:37.400 --> 00:09:38.400
+Yeah.
+
+00:09:38.400 --> 00:09:41.400
+So because of that, we are seeing ourselves
+
+00:09:41.400 --> 00:09:43.400
+as being positioned kind of at the heart
+
+00:09:43.400 --> 00:09:45.400
+of the travel ecosystem.
+
+00:09:45.400 --> 00:09:46.400
+Yeah.
+
+00:09:46.400 --> 00:09:50.400
+And this is where, I guess from an AI perspective,
+
+00:09:50.400 --> 00:09:53.400
+there's a lot happening in all of those areas.
+
+00:09:53.400 --> 00:09:55.400
+You know, airlines have got their things happening.
+
+00:09:55.400 --> 00:09:57.400
+There's a lot happening in hospitality,
+
+00:09:57.400 --> 00:09:59.400
+and how can they help to automate
+
+00:09:59.400 --> 00:10:02.400
+a lot of the very heavy manual processes
+
+00:10:02.400 --> 00:10:04.400
+that exist in that field.
+
+00:10:04.400 --> 00:10:06.400
+And then obviously there's travel distribution,
+
+00:10:06.400 --> 00:10:08.400
+which is dividing itself into travel.
+
+00:10:08.400 --> 00:10:10.400
+Yeah.
+
+00:10:10.400 --> 00:10:13.400
+And we are moving towards, really,
+
+00:10:13.400 --> 00:10:15.400
+more of an ecosystem play,
+
+00:10:15.400 --> 00:10:18.400
+where we want to be positioned in the middle
+
+00:10:18.400 --> 00:10:21.400
+and then have everyone, like Tristan was saying before,
+
+00:10:21.400 --> 00:10:23.400
+able to connect into us.
+
+00:10:23.400 --> 00:10:27.400
+I don't want to say it's an open platform, but...
+
+00:10:27.400 --> 00:10:28.400
+I was just going to say,
+
+00:10:28.400 --> 00:10:30.400
+it's kind of like a platform play.
+
+00:10:30.400 --> 00:10:31.400
+It is a platform play.
+
+00:10:31.400 --> 00:10:32.400
+Yeah.
+
+00:10:32.400 --> 00:10:34.400
+That's the RISI through strategy.
+
+00:10:34.400 --> 00:10:35.400
+Exactly.
+
+00:10:35.400 --> 00:10:36.400
+Right.
+
+00:10:36.400 --> 00:10:38.400
+It's like a...
+
+00:10:38.400 --> 00:10:40.400
+Horizon One is now sort of double down on call
+
+00:10:40.400 --> 00:10:41.400
+very well.
+
+00:10:41.400 --> 00:10:44.840
+It's a mature business line.
+
+00:10:44.840 --> 00:10:45.840
+Yeah.
+
+00:10:45.840 --> 00:10:47.840
+Horizon Two is sort of
+
+00:10:47.840 --> 00:10:50.840
+move away from products and solutions, right?
+
+00:10:50.840 --> 00:10:52.840
+So we utilize our assets,
+
+00:10:52.840 --> 00:10:55.840
+make them into our own, which they really are.
+
+00:10:55.840 --> 00:10:57.840
+Of course, there are underlying labels,
+
+00:10:57.840 --> 00:10:59.840
+like move to the cloud, OK?
+
+00:10:59.840 --> 00:11:01.840
+We have this connectivity layer
+
+00:11:01.840 --> 00:11:03.840
+that we call in turn the creation platform,
+
+00:11:03.840 --> 00:11:06.840
+and we're able to allow the different connectors,
+
+00:11:06.840 --> 00:11:09.840
+and external partners to connect into Amadeus.
+
+00:11:09.840 --> 00:11:10.840
+And then Horizon Three,
+
+00:11:10.840 --> 00:11:12.840
+which is probably three or four years away,
+
+00:11:12.840 --> 00:11:14.840
+is to come through the ecosystem.
+
+00:11:14.840 --> 00:11:15.840
+So it's a marketplace.
+
+00:11:15.840 --> 00:11:16.840
+Yeah.
+
+00:11:16.840 --> 00:11:17.840
+It connects in, and then the body base
+
+00:11:17.840 --> 00:11:18.840
+transacts through Amadeus.
+
+00:11:18.840 --> 00:11:19.840
+So that's kind of...
+
+00:11:19.840 --> 00:11:20.840
+That's the vision.
+
+00:11:20.840 --> 00:11:21.840
+Yeah, OK.
+
+00:11:21.840 --> 00:11:22.840
+That's... yeah.
+
+00:11:22.840 --> 00:11:23.840
+That's a good move.
+
+00:11:23.840 --> 00:11:24.840
+And then I think then it's right.
+
+00:11:24.840 --> 00:11:26.840
+It's about getting the protocols in place
+
+00:11:26.840 --> 00:11:28.840
+so that you can effectively, you know,
+
+00:11:28.840 --> 00:11:30.840
+plug and play right.
+
+00:11:30.840 --> 00:11:31.840
+Exactly.
+
+00:11:31.840 --> 00:11:32.840
+Yeah.
+
+00:11:32.840 --> 00:11:33.840
+Yeah.
+
+00:11:33.840 --> 00:11:34.840
+And that's not easy.
+
+00:11:34.840 --> 00:11:35.840
+That's not obvious.
+
+00:11:35.840 --> 00:11:36.840
+No, no, no.
+
+00:11:36.840 --> 00:11:37.840
+It's not at all.
+
+00:11:37.840 --> 00:11:38.840
+No, we're actually looking at
+
+00:11:38.840 --> 00:11:39.840
+not the same, obviously,
+
+00:11:39.840 --> 00:11:40.840
+but in our space and supply,
+
+00:11:40.840 --> 00:11:44.840
+we're looking at, you know,
+
+00:11:44.840 --> 00:11:47.840
+the not necessarily, you know, a platform play,
+
+00:11:47.840 --> 00:11:51.840
+but a model where we...
+
+00:11:51.840 --> 00:11:53.840
+At the moment, wherever anyone connects in,
+
+00:11:53.840 --> 00:11:54.840
+we're all, you know,
+
+00:11:54.840 --> 00:11:56.840
+we're connecting into finance
+
+00:11:56.840 --> 00:11:58.840
+and into our... and into ticketing,
+
+00:11:58.840 --> 00:12:01.840
+into our hotels, and it's just...
+
+00:12:01.840 --> 00:12:02.840
+How do we simplify that?
+
+00:12:02.840 --> 00:12:04.840
+And so that we give everyone
+
+00:12:04.840 --> 00:12:07.840
+a simpler method of being able to connect in
+
+00:12:07.840 --> 00:12:08.840
+and source that product
+
+00:12:08.840 --> 00:12:11.840
+and service that product, and it's...
+
+00:12:11.840 --> 00:12:13.840
+Yeah, I wouldn't say it's necessarily the same at all
+
+00:12:13.840 --> 00:12:14.840
+as what you guys are doing,
+
+00:12:14.840 --> 00:12:15.840
+but we're trying to think,
+
+00:12:15.840 --> 00:12:17.840
+how do we prepare for the future
+
+00:12:17.840 --> 00:12:19.840
+with our existing business model
+
+00:12:19.840 --> 00:12:21.840
+while also looking at the future business model
+
+00:12:21.840 --> 00:12:23.840
+and how do we respond quickly
+
+00:12:23.840 --> 00:12:26.840
+because currently we are not far behind
+
+00:12:26.840 --> 00:12:28.840
+for an oil tanker.
+
+00:12:28.840 --> 00:12:29.840
+We are...
+
+00:12:29.840 --> 00:12:30.840
+Yeah.
+
+00:12:30.840 --> 00:12:31.840
+Yeah.
+
+00:12:31.840 --> 00:12:34.840
+We're probably one of the larger container...
+
+00:12:34.840 --> 00:12:35.840
+Container.
+
+00:12:35.840 --> 00:12:36.840
+Container.
+
+00:12:36.840 --> 00:12:37.840
+Oh, sorry.
+
+00:12:37.840 --> 00:12:38.840
+Container.
+
+00:12:38.840 --> 00:12:41.840
+And so, yeah, so to be able to respond
+
+00:12:41.840 --> 00:12:43.840
+to the changing market,
+
+00:12:43.840 --> 00:12:46.840
+it's very difficult and very slow,
+
+00:12:46.840 --> 00:12:49.840
+and, you know, you want to be able to,
+
+00:12:49.840 --> 00:12:50.840
+you know, seize these opportunities,
+
+00:12:50.840 --> 00:12:52.840
+but it's not...
+
+00:12:52.840 --> 00:12:53.840
+And that's the thing,
+
+00:12:53.840 --> 00:12:55.840
+is you've been acquiring businesses
+
+00:12:55.840 --> 00:12:57.840
+and evolving over the years,
+
+00:12:57.840 --> 00:12:59.840
+so you have all these independent tech stacks.
+
+00:12:59.840 --> 00:13:02.840
+You need to now make them truly modelable
+
+00:13:02.840 --> 00:13:03.840
+and interoperable,
+
+00:13:03.840 --> 00:13:04.840
+so they all work together
+
+00:13:04.840 --> 00:13:06.840
+and have to reduce the cost together
+
+00:13:06.840 --> 00:13:08.840
+and do exactly what you were trying to do.
+
+00:13:08.840 --> 00:13:09.840
+What are you explaining?
+
+00:13:09.840 --> 00:13:11.840
+You know, come up with a marketplace yourself.
+
+00:13:11.840 --> 00:13:13.840
+So, you know, we were discussing with Tom the other day.
+
+00:13:13.840 --> 00:13:14.840
+You've got Melanie.
+
+00:13:14.840 --> 00:13:16.840
+You've got the FCM staff as well.
+
+00:13:16.840 --> 00:13:17.840
+Yeah.
+
+00:13:17.840 --> 00:13:19.840
+And everybody's investing heavily
+
+00:13:19.840 --> 00:13:21.840
+in each different block, so...
+
+00:13:21.840 --> 00:13:23.840
+That's not good.
+
+00:13:23.840 --> 00:13:25.840
+You need to hold it so...
+
+00:13:25.840 --> 00:13:26.840
+Exactly.
+
+00:13:26.840 --> 00:13:28.840
+We don't, and that's one of our,
+
+00:13:29.840 --> 00:13:31.840
+and that's where the platform economics
+
+00:13:31.840 --> 00:13:33.840
+really comes in, right?
+
+00:13:33.840 --> 00:13:35.840
+At the moment, for us to grow,
+
+00:13:35.840 --> 00:13:37.840
+we've got to just put resources on it
+
+00:13:37.840 --> 00:13:39.840
+because we can't scale efficiently,
+
+00:13:39.840 --> 00:13:41.840
+and, yeah, that's something
+
+00:13:41.840 --> 00:13:43.840
+that we've really got to address
+
+00:13:43.840 --> 00:13:45.840
+sooner rather than later.
+
+00:13:45.840 --> 00:13:47.840
+So there's a bit of effort
+
+00:13:47.840 --> 00:13:49.840
+going into that right now to look at that,
+
+00:13:49.840 --> 00:13:51.840
+and then obviously you're trying to make sure
+
+00:13:51.840 --> 00:13:52.840
+that we're relevant,
+
+00:13:52.840 --> 00:13:54.840
+and, you know, what protocols
+
+00:13:54.840 --> 00:13:57.840
+do we need to be able to play with,
+
+00:13:57.840 --> 00:14:00.840
+and how do we then also look at content?
+
+00:14:00.840 --> 00:14:02.840
+Like, do we need to enrich our content
+
+00:14:02.840 --> 00:14:04.840
+so that it is more, you know,
+
+00:14:04.840 --> 00:14:06.840
+attractive to consume?
+
+00:14:06.840 --> 00:14:08.840
+And, yeah.
+
+00:14:08.840 --> 00:14:09.840
+A lot.
+
+00:14:09.840 --> 00:14:10.840
+Yeah.
+
+00:14:10.840 --> 00:14:12.840
+Yeah, well, you're on the cutting edge.
+
+00:14:12.840 --> 00:14:13.840
+Yeah.
+
+00:14:13.840 --> 00:14:14.840
+Well, yeah.
+
+00:14:14.840 --> 00:14:16.840
+You're leaving your laptop there, right?
+
+00:14:16.840 --> 00:14:17.840
+We're coming back.
+
+00:14:17.840 --> 00:14:19.840
+Okay, here's your webinar.
+
+00:14:19.840 --> 00:14:21.840
+That's kind of braving your world
+
+00:14:21.840 --> 00:14:23.840
+and kind of scary, isn't it?
+
+00:14:23.840 --> 00:14:24.840
+Yeah.
+
+00:14:24.840 --> 00:14:25.840
+It's insane.
+
+00:14:25.840 --> 00:14:26.840
+Yeah, it is.
+
+00:14:26.840 --> 00:14:27.840
+Yeah.
+
+00:14:27.840 --> 00:14:29.840
+It's exciting, but at the same time,
+
+00:14:29.840 --> 00:14:31.840
+you've got to also just be careful
+
+00:14:31.840 --> 00:14:33.840
+that you don't do something that,
+
+00:14:33.840 --> 00:14:35.840
+you know, that exposes yourself,
+
+00:14:35.840 --> 00:14:37.840
+or, you know, it's...
+
+00:14:37.840 --> 00:14:40.840
+They're just becoming incredibly powerful
+
+00:14:40.840 --> 00:14:42.840
+and autonomous.
+
+00:14:42.840 --> 00:14:44.840
+Just, you know, just, yeah.
+
+00:14:44.840 --> 00:14:46.840
+So, yeah, great opportunity,
+
+00:14:46.840 --> 00:14:49.840
+but you've also got to tread carefully as well, I feel.
+
+00:14:49.840 --> 00:14:51.840
+So in your role,
+
+00:14:51.840 --> 00:14:53.840
+is it primarily focused on AI?
+
+00:14:53.840 --> 00:14:55.840
+Because automation is also in the title.
+
+00:14:55.840 --> 00:14:56.840
+Yeah.
+
+00:14:56.840 --> 00:14:58.840
+Or is the automation as a result of the AI?
+
+00:14:58.840 --> 00:14:59.840
+No, no, no.
+
+00:14:59.840 --> 00:15:03.840
+So I've got 11 automations,
+
+00:15:03.840 --> 00:15:05.840
+so RPA engineers as well.
+
+00:15:05.840 --> 00:15:10.840
+So we've got now about 120 different bots running.
+
+00:15:14.500 --> 00:15:15.500
+Yes.
+
+00:15:15.500 --> 00:15:18.500
+So we've got a huge amount of bots running
+
+00:15:18.500 --> 00:15:20.500
+throughout supply,
+
+00:15:20.500 --> 00:15:22.500
+performing various things.
+
+00:15:22.500 --> 00:15:25.500
+But, yeah,
+
+00:15:25.500 --> 00:15:28.500
+so we see automation still as being very, very relevant,
+
+00:15:28.500 --> 00:15:29.500
+but what we're trying to do
+
+00:15:29.500 --> 00:15:30.500
+is make them a little bit smarter.
+
+00:15:30.500 --> 00:15:32.500
+Everything is very just deterministic,
+
+00:15:32.500 --> 00:15:34.500
+and it can only go so far
+
+00:15:34.500 --> 00:15:36.500
+and then all perform a part of a process,
+
+00:15:36.500 --> 00:15:39.500
+and then it stops because it needs a human,
+
+00:15:39.500 --> 00:15:40.500
+because the decision needs to be made,
+
+00:15:40.500 --> 00:15:42.500
+it needs to pull unstructured data
+
+00:15:42.500 --> 00:15:43.500
+or something like that.
+
+00:15:43.500 --> 00:15:46.500
+So we, yeah,
+
+00:15:46.500 --> 00:15:47.500
+bringing the teams together,
+
+00:15:47.500 --> 00:15:50.500
+so bringing that automation and the AI together,
+
+00:15:50.500 --> 00:15:54.500
+which is what I started to do three, four years ago.
+
+00:15:54.500 --> 00:15:56.500
+And then also with architecture as well.
+
+00:15:56.500 --> 00:15:59.500
+So I have all of our architects as well.
+
+00:15:59.500 --> 00:16:03.500
+And so trying to just immerse them in that world
+
+00:16:03.500 --> 00:16:06.500
+and take them on a journey to think differently.
+
+00:16:06.500 --> 00:16:10.500
+So not just the old traditional way of how we solution,
+
+00:16:10.500 --> 00:16:13.500
+but how do we not only solution far more efficiently,
+
+00:16:13.500 --> 00:16:15.500
+but also how do we look at the problems
+
+00:16:15.500 --> 00:16:17.500
+that we're solving with a different lens.
+
+00:16:17.500 --> 00:16:20.500
+And so I've just immersed them in the world of AI,
+
+00:16:20.500 --> 00:16:22.500
+and they just, they love it.
+
+00:16:22.500 --> 00:16:25.500
+And so I figured if we can start with them,
+
+00:16:25.500 --> 00:16:27.500
+then at least then we're solutioning
+
+00:16:27.500 --> 00:16:29.500
+with a different lens.
+
+00:16:29.500 --> 00:16:31.500
+I don't have all the answers,
+
+00:16:31.500 --> 00:16:33.500
+but I'm just trying different things.
+
+00:16:33.500 --> 00:16:35.500
+And if they can start thinking,
+
+00:16:35.500 --> 00:16:41.500
+how do I look at more autonomy for our agents
+
+00:16:41.500 --> 00:16:45.500
+and make sure that we have the guardrails in place,
+
+00:16:45.500 --> 00:16:48.500
+but then also how do we then,
+
+00:16:48.500 --> 00:16:50.500
+when we're looking at,
+
+00:16:50.500 --> 00:16:56.500
+especially what we're doing around our kind of our platform,
+
+00:16:56.500 --> 00:16:59.500
+how do we architect that for the future?
+
+00:16:59.500 --> 00:17:03.500
+And while also continuing our day-to-day operations,
+
+00:17:03.500 --> 00:17:04.500
+which is challenging.
+
+00:17:04.500 --> 00:17:07.500
+It's not like we can just spin up something new on the side
+
+00:17:07.500 --> 00:17:08.500
+and then, yeah.
+
+00:17:08.500 --> 00:17:11.500
+So, yeah, so the automation is, yeah, definitely.
+
+00:17:11.500 --> 00:17:15.500
+I've got, yeah, 11 RPA engineers,
+
+00:17:15.500 --> 00:17:19.500
+and they are just, there's endless amounts of work.
+
+00:17:19.500 --> 00:17:20.500
+Yeah.
+
+00:17:20.500 --> 00:17:22.500
+For them to do.
+
+00:17:22.500 --> 00:17:26.500
+We just, we're very resource.
+
+00:17:26.500 --> 00:17:29.500
+We've got a lot of manual processes in play,
+
+00:17:29.500 --> 00:17:32.500
+and we're just trying to clean them up
+
+00:17:32.500 --> 00:17:35.500
+and, yeah, look at automation as a solution for some of that.
+
+00:17:35.500 --> 00:17:39.500
+So how much of your remit then is, obviously,
+
+00:17:39.500 --> 00:17:43.500
+you've got the internal focus, which is within supply,
+
+00:17:43.500 --> 00:17:47.500
+but then how much then is more on the brands
+
+00:17:47.500 --> 00:17:52.500
+and for them to maybe interacting more simply
+
+00:17:52.500 --> 00:17:54.500
+with the tools that they use,
+
+00:17:54.500 --> 00:17:57.500
+or then going external to supplies?
+
+00:17:57.500 --> 00:17:59.500
+How much of that?
+
+00:17:59.500 --> 00:18:02.500
+As needed, like, my primary focus right now
+
+00:18:02.500 --> 00:18:07.500
+is getting the capability functioning.
+
+00:18:07.500 --> 00:18:09.500
+So it's all very new.
+
+00:18:09.500 --> 00:18:12.500
+Like, we're still just setting up, you know,
+
+00:18:12.500 --> 00:18:14.500
+all of our guardrails in production.
+
+00:18:14.500 --> 00:18:19.500
+When I came back, there was, like, there were some great ideas,
+
+00:18:19.500 --> 00:18:22.500
+but we just weren't there to be able to deploy anything
+
+00:18:22.500 --> 00:18:24.500
+into production because no one,
+
+00:18:24.500 --> 00:18:27.500
+they didn't really grasp what needed to happen.
+
+00:18:27.500 --> 00:18:30.500
+And so I'm trying to get a lot of the foundations in play now
+
+00:18:30.500 --> 00:18:34.500
+and get my teams functioning.
+
+00:18:34.500 --> 00:18:36.500
+But then, yeah, I will,
+
+00:18:36.500 --> 00:18:38.500
+and I chat with the brands now a bit,
+
+00:18:38.500 --> 00:18:40.500
+and I do want to talk more.
+
+00:18:40.500 --> 00:18:43.500
+But at the moment, and we've just got this pipeline
+
+00:18:43.500 --> 00:18:44.500
+of opportunities in supply,
+
+00:18:44.500 --> 00:18:46.500
+so I'm just trying to get that kicked off,
+
+00:18:46.500 --> 00:18:49.500
+and I'm trying to get some runs on the board
+
+00:18:49.500 --> 00:18:52.500
+because I feel that's very important to demonstrate
+
+00:18:52.500 --> 00:18:55.500
+that we can deliver this, we can realise value,
+
+00:18:55.500 --> 00:18:57.500
+and that we can support it as well
+
+00:18:57.500 --> 00:19:00.500
+and manage when things do go wrong,
+
+00:19:00.500 --> 00:19:01.500
+which inevitably they will.
+
+00:19:01.500 --> 00:19:04.500
+So I'm trying to get our foundations up and running.
+
+00:19:04.500 --> 00:19:07.500
+I am chatting with some of our brands.
+
+00:19:07.500 --> 00:19:09.500
+I would love to have more time to talk to them,
+
+00:19:09.500 --> 00:19:12.500
+but at the moment, it's challenging.
+
+00:19:13.500 --> 00:19:15.500
+And then, yeah, from an external perspective,
+
+00:19:15.500 --> 00:19:20.500
+yeah, I've been chatting with Wilkes and Jamie as well,
+
+00:19:20.500 --> 00:19:25.500
+and I think I'll provide more of a support role for them
+
+00:19:25.500 --> 00:19:27.500
+so that when they look at external opportunities,
+
+00:19:27.500 --> 00:19:30.500
+how do I support them?
+
+00:19:30.500 --> 00:19:34.500
+I think that's kind of how we've set things up at the moment.
+
+00:19:34.500 --> 00:19:36.500
+So I was just thinking, I mean, at some point,
+
+00:19:36.500 --> 00:19:40.500
+it would be good to connect you with our AI office.
+
+00:19:40.500 --> 00:19:41.500
+I'd love that, yeah.
+
+00:19:41.500 --> 00:19:43.500
+Because, you know, there's...
+
+00:19:43.500 --> 00:19:46.500
+I mean, we have our knowledge, but...
+
+00:19:46.500 --> 00:19:49.500
+Yeah, that would be really good.
+
+00:19:49.500 --> 00:19:51.500
+Sounds like a cutting edge for us.
+
+00:19:51.500 --> 00:19:53.500
+Yeah, yeah, that's right.
+
+00:19:53.500 --> 00:19:56.500
+And we want Sam to be the cutting edge
+
+00:19:56.500 --> 00:19:58.500
+of what you guys are doing, so...
+
+00:19:58.500 --> 00:19:59.500
+Yeah, I would love that, yeah.
+
+00:19:59.500 --> 00:20:03.500
+And a few of our other partners have made some introductions
+
+00:20:03.500 --> 00:20:05.500
+and we've been chatting with them as well.
+
+00:20:05.500 --> 00:20:08.500
+As I said before, like, I really feel strongly
+
+00:20:08.500 --> 00:20:11.500
+that whatever that future is,
+
+00:20:11.500 --> 00:20:13.500
+I feel like we're not going to do that on our own.
+
+00:20:13.500 --> 00:20:15.500
+We're going to do it with partners.
+
+00:20:15.500 --> 00:20:19.500
+And so, yeah, I'm definitely up for that, yeah.
+
+00:20:19.500 --> 00:20:21.780
+Where is it?
+
+00:20:21.780 --> 00:20:24.780
+So your main operations are in...
+
+00:20:24.780 --> 00:20:25.780
+Europe.
+
+00:20:25.780 --> 00:20:26.780
+Europe, yeah.
+
+00:20:26.780 --> 00:20:30.780
+So probably most of the engineering community
+
+00:20:30.780 --> 00:20:32.780
+sits in...
+
+00:20:32.780 --> 00:20:33.780
+Nice and Bangalore.
+
+00:20:33.780 --> 00:20:35.780
+In Bangalore, yeah.
+
+00:20:35.780 --> 00:20:36.780
+In Nice.
+
+00:20:36.780 --> 00:20:37.780
+Yeah.
+
+00:20:37.780 --> 00:20:40.780
+I've been a few times along there.
+
+00:20:40.780 --> 00:20:42.780
+I'm planning a trip.
+
+00:20:42.780 --> 00:20:44.780
+Well, I might charter a plane, I think.
+
+00:20:44.780 --> 00:20:45.780
+Thank you as well.
+
+00:20:45.780 --> 00:20:48.780
+Jamie, you want to come along too, yeah.
+
+00:20:48.780 --> 00:20:49.780
+Yeah.
+
+00:20:49.780 --> 00:20:50.780
+OK.
+
+00:20:50.780 --> 00:20:52.780
+So that's probably where the product ends,
+
+00:20:52.780 --> 00:20:55.780
+between there and Madrid's our commercial airport.
+
+00:20:55.780 --> 00:20:57.780
+Yep, OK.
+
+00:20:57.780 --> 00:21:00.780
+So, yeah, that's where we are.
+
+00:21:00.780 --> 00:21:01.780
+Yeah.
+
+00:21:01.780 --> 00:21:03.780
+Progressively outsourcing a lot of the items
+
+00:21:03.780 --> 00:21:04.780
+into Bangalore.
+
+00:21:04.780 --> 00:21:05.780
+Yeah, OK.
+
+00:21:05.780 --> 00:21:06.780
+Yeah.
+
+00:21:06.780 --> 00:21:07.780
+Yeah.
+
+00:21:07.780 --> 00:21:08.780
+Oh, wow.
+
+00:21:08.780 --> 00:21:10.780
+I think it's more than that.
+
+00:21:10.780 --> 00:21:11.780
+So six...
+
+00:21:11.780 --> 00:21:12.780
+Six thousand.
+
+00:21:12.780 --> 00:21:13.780
+Six thousand.
+
+00:21:13.780 --> 00:21:14.780
+Six thousand.
+
+00:21:14.780 --> 00:21:15.780
+Yeah.
+
+00:21:15.780 --> 00:21:16.780
+Amazing.
+
+00:21:16.780 --> 00:21:18.780
+Well, I think about half of my team
+
+00:21:18.780 --> 00:21:22.780
+is in Jakarta and Noida in India.
+
+00:21:22.780 --> 00:21:23.780
+Oh, yeah.
+
+00:21:23.780 --> 00:21:24.780
+So, yeah.
+
+00:21:24.780 --> 00:21:26.780
+It's progressively getting that way,
+
+00:21:26.780 --> 00:21:29.780
+and just the quality, they're just...
+
+00:21:29.780 --> 00:21:30.780
+They're excellent.
+
+00:21:30.780 --> 00:21:31.780
+Especially the Noida guys.
+
+00:21:31.780 --> 00:21:32.780
+They're just...
+
+00:21:32.780 --> 00:21:33.780
+Yeah.
+
+00:21:34.780 --> 00:21:35.780
+Yeah.
+
+00:21:35.780 --> 00:21:38.780
+Very driven, very smart.
+
+00:21:38.780 --> 00:21:40.780
+Yeah, I've got two AI engineers there.
+
+00:21:40.780 --> 00:21:43.780
+And I'm about to hire some more,
+
+00:21:43.780 --> 00:21:45.780
+if I get approval.
+
+00:21:45.780 --> 00:21:46.780
+Yeah.
+
+00:21:46.780 --> 00:21:47.780
+And they're just...
+
+00:21:47.780 --> 00:21:49.780
+Yeah, they're excellent.
+
+00:21:49.780 --> 00:21:52.780
+So we'll continue to build out our offshore
+
+00:21:52.780 --> 00:21:54.780
+to complement our onshore.
+
+00:21:54.780 --> 00:21:55.780
+Yeah.
+
+00:21:55.780 --> 00:21:56.780
+That's it.
+
+00:21:56.780 --> 00:21:57.780
+Very similar model.
+
+00:21:57.780 --> 00:21:58.780
+Yeah.
+
+00:21:58.780 --> 00:22:01.780
+Yeah, I think you can go too far the one way,
+
+00:22:01.780 --> 00:22:06.780
+but we're still a very human-centric business.
+
+00:22:06.780 --> 00:22:09.780
+I need my core team still here.
+
+00:22:09.780 --> 00:22:11.780
+We face-to-face with the business,
+
+00:22:11.780 --> 00:22:13.780
+talking with these guys.
+
+00:22:13.780 --> 00:22:16.780
+There's no substitute for face-to-face,
+
+00:22:16.780 --> 00:22:18.780
+and so much happens in this building.
+
+00:22:18.780 --> 00:22:20.780
+Yeah, you've really got to be here.
+
+00:22:20.780 --> 00:22:21.780
+Within hours.
+
+00:22:21.780 --> 00:22:22.780
+Yeah.
+
+00:22:22.780 --> 00:22:23.780
+Yeah.
+
+00:22:23.780 --> 00:22:26.780
+I think it's one of the defining characteristics
+
+00:22:26.780 --> 00:22:29.780
+of our culture is just the interaction,
+
+00:22:29.780 --> 00:22:30.780
+the...
+
+00:22:30.780 --> 00:22:31.780
+Yeah.
+
+00:22:31.780 --> 00:22:32.780
+Yeah.
+
+00:22:32.780 --> 00:22:33.780
+Good.
+
+00:22:33.780 --> 00:22:34.780
+Yes.
+
+00:22:34.780 --> 00:22:35.780
+Okay.
+
+00:22:35.780 --> 00:22:36.780
+All right.
+
+00:22:36.780 --> 00:22:37.780
+So, yeah, let's do that.
+
+00:22:37.780 --> 00:22:38.780
+That's nice.
+
+00:22:38.780 --> 00:22:39.780
+Yeah.
+
+00:22:39.780 --> 00:22:40.780
+Up to...
+
+00:22:40.780 --> 00:22:41.780
+Yeah.
+
+00:22:41.780 --> 00:22:42.780
+Yeah, that would be great.
+
+00:22:42.780 --> 00:22:43.780
+Yeah.
+
+00:22:43.780 --> 00:22:44.780
+Yeah.
+
+00:22:44.780 --> 00:22:45.780
+Yeah.
+
+00:22:45.780 --> 00:22:46.780
+Excellent.
+
+00:22:46.780 --> 00:22:47.780
+Okay.
+
+00:22:47.780 --> 00:22:52.780
+Well, yeah, lovely to meet you all.
+
+00:22:52.780 --> 00:22:53.780
+How long are you here for?
+
+00:22:53.780 --> 00:22:54.780
+Back tomorrow.
+
+00:22:54.780 --> 00:22:55.780
+Tomorrow.
+
+00:22:55.780 --> 00:22:56.780
+Yeah.
+
+00:22:56.780 --> 00:22:57.780
+We'll be excited.
